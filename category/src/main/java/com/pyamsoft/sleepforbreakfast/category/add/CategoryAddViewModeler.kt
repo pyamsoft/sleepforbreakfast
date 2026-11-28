@@ -31,11 +31,11 @@ import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
 import com.pyamsoft.sleepforbreakfast.money.one.OneViewModeler
 import com.pyamsoft.sleepforbreakfast.ui.text.replaceWith
 import com.pyamsoft.sleepforbreakfast.ui.text.saveToRegistry
+import java.time.Clock
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.Clock
-import javax.inject.Inject
 
 @LintIgnoreTooManyFunctions
 class CategoryAddViewModeler
