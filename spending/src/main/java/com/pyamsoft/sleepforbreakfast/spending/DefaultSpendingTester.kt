@@ -24,8 +24,6 @@ import com.pyamsoft.sleepforbreakfast.db.notification.DbNotificationWithRegexes
 import com.pyamsoft.sleepforbreakfast.spending.automatic.AutomaticManager
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 
 @Singleton
 internal class DefaultSpendingTester
@@ -37,37 +35,28 @@ internal constructor(
   override suspend fun testText(
       notificationWithRegexes: DbNotificationWithRegexes,
       text: String,
-  ): SpendingTester.Result? = GLOBAL_LOCK.withLock {
+  ): SpendingTester.Result? {
     val notification = notificationWithRegexes.notification
     val packageName = notification.actOnPackageNames.firstOrNull()
 
     if (packageName == null) {
       Timber.w { "Cannot test regex, no package names!" }
-      return@withLock null
+      return null
     }
 
     val bundle = Bundle().apply { putCharSequence(NotificationCompat.EXTRA_TEXT, text) }
     val automaticPayments = manager.extractPayment(notificationId = 0, packageName, bundle)
     if (automaticPayments.isEmpty()) {
       Timber.w { "Regex test failed, no matches!" }
-      return@withLock null
+      return null
     }
 
-    return@withLock SpendingTester.Result(
+    return SpendingTester.Result(
         notification = notification.id,
         matching =
             automaticPayments.map {
               DbNotificationMatchRegex.Id(it.regexMatch.id)
             },
     )
-  }
-
-  companion object {
-
-    /**
-     * the global lock prevents multiple callers from running this handler at the same time as it
-     * could cause duplicates in the DB if operations are close enough
-     */
-    private val GLOBAL_LOCK = Mutex()
   }
 }
