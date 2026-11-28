@@ -52,6 +52,38 @@ internal constructor(
     workerQueue.enqueue(job)
   }
 
+  private suspend fun upsertDatabase(automatic: DbAutomatic) = GLOBAL_LOCK.withLock {
+    when (val existing = automaticQueryDao.queryByAutomaticNotification(automatic)) {
+      is Maybe.Data -> {
+        Timber.w {
+          "Found existing automatic notification matching parameters: ${
+                        mapOf(
+                            "NEW" to automatic,
+                            "EXISTING" to existing,
+                        )
+                    }"
+        }
+      }
+
+      is Maybe.None -> {
+        when (val result = automaticInsertDao.insert(automatic)) {
+          is DbInsert.InsertResult.Fail -> {
+            Timber.e(result.error) { "Failed to insert automatic $automatic" }
+          }
+
+          is DbInsert.InsertResult.Update -> {
+            Timber.d { "Update existing automatic: $automatic" }
+          }
+
+          is DbInsert.InsertResult.Insert -> {
+            Timber.d { "Inserted automatic: $automatic" }
+            handleProcessUnusedAutomatic(automatic)
+          }
+        }
+      }
+    }
+  }
+
   private suspend fun processExtractedPayment(
       sbn: StatusBarNotification,
       automaticPayment: PaymentNotification,
@@ -73,32 +105,7 @@ internal constructor(
             .notificationOptionalDescription(automaticPayment.optionalDescription)
             .replaceCategories(automaticPayment.categories)
 
-    when (val existing = automaticQueryDao.queryByAutomaticNotification(automatic)) {
-      is Maybe.Data -> {
-        Timber.w {
-          "Found existing automatic notification matching parameters: ${
-                            mapOf(
-                                "NEW" to automatic,
-                                "EXISTING" to existing,
-                            )
-                        }"
-        }
-      }
-      is Maybe.None -> {
-        when (val result = automaticInsertDao.insert(automatic)) {
-          is DbInsert.InsertResult.Fail -> {
-            Timber.e(result.error) { "Failed to insert automatic $automatic" }
-          }
-          is DbInsert.InsertResult.Update -> {
-            Timber.d { "Update existing automatic: $automatic" }
-          }
-          is DbInsert.InsertResult.Insert -> {
-            Timber.d { "Inserted automatic: $automatic" }
-            handleProcessUnusedAutomatic(automatic)
-          }
-        }
-      }
-    }
+    upsertDatabase(automatic)
   }
 
   override suspend fun processNotification(
@@ -112,18 +119,16 @@ internal constructor(
       return
     }
 
-    GLOBAL_LOCK.withLock {
-      // This could be a grouped notification and deliver MANY notifications
-      val automaticPayments =
-          manager.extractPayment(
-              notificationId = sbn.id,
-              packageName = sbn.packageName,
-              bundle = extras,
-          )
+    // This could be a grouped notification and deliver MANY notifications
+    val automaticPayments =
+        manager.extractPayment(
+            notificationId = sbn.id,
+            packageName = sbn.packageName,
+            bundle = extras,
+        )
 
-      for (automaticPayment in automaticPayments) {
-        processExtractedPayment(sbn, automaticPayment)
-      }
+    for (automaticPayment in automaticPayments) {
+      processExtractedPayment(sbn, automaticPayment)
     }
   }
 
