@@ -306,7 +306,7 @@ protected constructor(
     // If the notification collpases, the individual notification data will be in this extra
     val lines = bundle.getCharSequenceArray(NotificationCompat.EXTRA_TEXT_LINES)?.toList().orEmpty()
     if (lines.isNotEmpty()) {
-      Timber.d { "${handlerId()}: Extracting grouped notification" }
+      Timber.d { "${handlerId()}: Extracting grouped notification $notificationId ($title)" }
       return extractGroupedNotification(
           notificationId = notificationId,
           packageName = packageName,
@@ -318,7 +318,7 @@ protected constructor(
     }
 
     // Otherwise its a single notification, so read it's text bits
-    Timber.d { "${handlerId()}: Extracting single notification" }
+    Timber.d { "${handlerId()}: Extracting single notification $notificationId ($title)" }
     return extractSingleNotification(
         notificationId = notificationId,
         packageName = packageName,
