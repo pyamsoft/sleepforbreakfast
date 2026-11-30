@@ -73,7 +73,7 @@ internal constructor(
                     notificationId = notificationId,
                     text =
                         @LintIgnoreMaxLineLength
-                        "You\\s+completed\\s+$MERCHANT_GROUP's\\s+request\\s+for\\s+$CAPTURE_GROUP_AMOUNT\\s+-\\s+$DESCRIPTION_GROUP",
+                        """You\s+completed\s+$MERCHANT_GROUP's\s+request\s+for\s+$CAPTURE_GROUP_AMOUNT\s+-\s+$DESCRIPTION_GROUP""",
                 ),
 
                 /**
@@ -85,7 +85,7 @@ internal constructor(
                     id = DbNotificationMatchRegex.Id("6c9a736c-bc90-405b-bbc5-1d287073e0a8"),
                     clock = clock,
                     notificationId = notificationId,
-                    text = "You\\s+paid\\s+$MERCHANT_GROUP\\s+$CAPTURE_GROUP_AMOUNT",
+                    text = """You\s+paid\s+$MERCHANT_GROUP\s+$CAPTURE_GROUP_AMOUNT""",
                 ),
             ),
     )
@@ -120,7 +120,7 @@ internal constructor(
                     notificationId = notificationId,
                     text =
                         @LintIgnoreMaxLineLength
-                        "$MERCHANT_GROUP\\s+paid\\s+you\\s+$CAPTURE_GROUP_AMOUNT.\\s+-\\s+$DESCRIPTION_GROUP\\s+-\\s+You\\s+now\\s+have\\s+\\$",
+                        """$MERCHANT_GROUP\s+paid\s+you\s+$CAPTURE_GROUP_AMOUNT.\s+-\s+$DESCRIPTION_GROUP\s+-\s+You\s+now\s+have\s+\$""",
                 ),
 
                 /**
@@ -134,7 +134,7 @@ internal constructor(
                     notificationId = notificationId,
                     text =
                         @LintIgnoreMaxLineLength
-                        "$MERCHANT_GROUP\\s+completed\\s+your\\s+request\\s+for\\s+$CAPTURE_GROUP_AMOUNT\\s+-\\s+$DESCRIPTION_GROUP",
+                        """$MERCHANT_GROUP\s+completed\s+your\s+request\s+for\s+$CAPTURE_GROUP_AMOUNT\s+-\s+$DESCRIPTION_GROUP""",
                 ),
             ),
     )

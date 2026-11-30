@@ -106,7 +106,7 @@ internal constructor(
                     id = DbNotificationMatchRegex.Id("51a3da0e-61dc-4488-9108-0a6cdaffd437"),
                     clock = clock,
                     notificationId = notificationId,
-                    text = "-$CAPTURE_GROUP_AMOUNT\\s+was\\s+refunded\\s+to\\s+$ACCOUNT_GROUP",
+                    text = """-$CAPTURE_GROUP_AMOUNT\s+was\s+refunded\s+to\s+$ACCOUNT_GROUP""",
                 ),
             ),
     )
@@ -138,6 +138,6 @@ internal constructor(
     // Chase Freedom •• 1234
     // Chase Freedom ••••1234
     // Chase Freedom •••• 1234
-    private const val ACCOUNT_GROUP = "(?<$CAPTURE_NAME_ACCOUNT>.*\\s+•{1,4}\\s*\\d{4})"
+    private const val ACCOUNT_GROUP = """(?<$CAPTURE_NAME_ACCOUNT>.*\s+•{1,4}\s*\d{4})"""
   }
 }

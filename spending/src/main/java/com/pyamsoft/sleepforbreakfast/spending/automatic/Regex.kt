@@ -26,8 +26,7 @@ internal const val CAPTURE_NAME_DESCRIPTION = "description"
  * This claims the \\. is redundant, but a Regex checker says it is required to escape \. even in a
  * group
  */
-@Suppress("RegExpRedundantEscape")
-internal const val CAPTURE_GROUP_AMOUNT = "(?<$CAPTURE_NAME_AMOUNT>\\$[\\d\\.,]+)"
+internal const val CAPTURE_GROUP_AMOUNT = """(?<$CAPTURE_NAME_AMOUNT>\$[\d\.,]+)"""
 
 @JvmField internal val REGEX_FILTER_ONLY_DIGITS = Regex("[^\\d+]")
 
