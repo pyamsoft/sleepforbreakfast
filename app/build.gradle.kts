@@ -26,7 +26,8 @@ plugins {
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.android.cacheFix)
 
-  alias(libs.plugins.hotswan.compiler)
+  // Not working yet with Kotlin 2.5
+  // alias(libs.plugins.hotswan.compiler)
 }
 
 android {
@@ -137,7 +138,7 @@ android {
 
 kotlin {
   compilerOptions {
-    languageVersion = KotlinVersion.KOTLIN_2_4
+    languageVersion = KotlinVersion.KOTLIN_2_5
     jvmTarget = JvmTarget.JVM_21
   }
 }

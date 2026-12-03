@@ -140,7 +140,6 @@ private fun SwipeAway(
         .collect { handleSwiped() }
   }
 
-  setOf(SwipeToDismissBoxValue.EndToStart, SwipeToDismissBoxValue.StartToEnd)
   SwipeToDismissBox(
       modifier = modifier,
       state = swipeState,
