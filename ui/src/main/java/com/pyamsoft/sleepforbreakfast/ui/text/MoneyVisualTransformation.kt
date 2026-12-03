@@ -17,10 +17,9 @@
 package com.pyamsoft.sleepforbreakfast.ui.text
 
 import androidx.annotation.CheckResult
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
+import androidx.compose.foundation.text.input.insert
 import java.text.DecimalFormat
 
 private val moneyFormatter by lazy {
@@ -30,50 +29,43 @@ private val moneyFormatter by lazy {
   }
 }
 
-class MoneyVisualTransformation : VisualTransformation {
+private data class Insertion(
+  val index: Int, val char: Char,
+)
 
-  override fun filter(text: AnnotatedString): TransformedText {
-    val original = text.text
+@CheckResult
+private fun alignInsertions(original: CharSequence, formatted: String): List<Insertion>? {
+  val insertions = mutableListOf<Insertion>()
+  var o = original.lastIndex
 
-    // Either we can make this a number or its probably blank
-    val money = original.toDoubleOrNull() ?: return VisualTransformation.None.filter(text)
-
-    // Convert cents to dollars
-    val moneyText = format(money)
-
-    val originalToTransformed = mutableListOf<Int>()
-    val transformedToOriginal = mutableListOf<Int>()
-
-    // We create a map of characters
-    var ignoredCharactersCount = 0
-    moneyText.forEachIndexed { index, c ->
-      // Skip special charcters
-      if (c == '$' || c == ' ' || c == ',') {
-        // this is a character which exists in the formatted but not the actual value
-        ++ignoredCharactersCount
-      } else {
-        /// We found this character in the index
-        originalToTransformed.add(index)
-      }
-
-      // constrain to 0 when out of bounds lower
-      transformedToOriginal.add(maxOf(index - ignoredCharactersCount, 0))
+  for (f in formatted.lastIndex downTo 0) {
+    val form = formatted[f]
+    val orig = original.getOrNull(o)
+    if (orig == form) {
+      --o
+    } else {
+      insertions.add(Insertion(o + 1, form))
     }
+  }
 
-    return TransformedText(
-        AnnotatedString(moneyText),
-        object : OffsetMapping {
-          override fun originalToTransformed(offset: Int): Int {
-            // If we don't have the index, no offset
-            return originalToTransformed.getOrElse(offset) { 0 }
-          }
+  return if (o < 0) insertions else null
+}
 
-          override fun transformedToOriginal(offset: Int): Int {
-            // If we don't have the index, no offset
-            return transformedToOriginal.getOrElse(offset) { 0 }
-          }
-        },
-    )
+class MoneyVisualTransformation : OutputTransformation {
+
+  override fun TextFieldBuffer.transformOutput() {
+    val original = asCharSequence()
+    val money = original.toString().toDoubleOrNull() ?: return
+    val formatted = format(money)
+
+    val insertions = alignInsertions(original, formatted)
+    if (insertions == null) {
+      replace(0, length, formatted)
+    } else {
+      for ((val index, val char) in insertions) {
+        insert(index, char.toString())
+      }
+    }
   }
 
   companion object {
