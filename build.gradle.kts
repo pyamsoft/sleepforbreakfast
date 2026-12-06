@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import com.deezer.caupain.model.DefaultRepositories
 import com.deezer.caupain.plugin.DependenciesUpdateTask
 import com.deezer.caupain.policies.StabilityLevelPolicy
 import dev.detekt.gradle.extensions.FailOnSeverity
@@ -66,7 +67,12 @@ detekt {
 
 spotless {
   java {
-    target("**/*.java")
+    target(
+        fileTree(projectDir) {
+          include("**/*.java")
+          exclude("**/build/**", ".git/**", ".gradle/**", "node_modules/**")
+        },
+    )
 
     removeUnusedImports()
     trimTrailingWhitespace()
@@ -74,7 +80,12 @@ spotless {
     leadingTabsToSpaces(2)
   }
   kotlin {
-    target("**/*.kt")
+    target(
+        fileTree(projectDir) {
+          include("**/*.kt")
+          exclude("**/build/**", ".git/**", ".gradle/**", "node_modules/**")
+        },
+    )
     ktfmt(libs.versions.ktfmt.get())
 
     trimTrailingWhitespace()
@@ -88,6 +99,26 @@ spotless {
     trimTrailingWhitespace()
     endWithNewline()
     leadingTabsToSpaces(2)
+  }
+}
+
+caupain {
+  repositories {
+    libraries {
+      repository(DefaultRepositories.google)
+      repository(DefaultRepositories.mavenCentral)
+      repository(DefaultRepositories.gradlePlugins)
+      repository("https://jitpack.io") {
+        include("com.github.pyamsoft.cachify")
+        include("com.github.pyamsoft.pydroid")
+        include("com.github.pyamsoft")
+      }
+    }
+    plugins {
+      repository(DefaultRepositories.gradlePlugins)
+      repository(DefaultRepositories.google)
+      repository(DefaultRepositories.mavenCentral)
+    }
   }
 }
 
