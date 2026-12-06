@@ -15,7 +15,7 @@ coroutines = "1.11.0"
 
 # Us
 pydroid = "30.0.6"
-cachify = "0.3.17"
+cachify = "0.3.18"
 
 # Square
 leakCanary = "2.14"

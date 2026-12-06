@@ -30,7 +30,8 @@ private val moneyFormatter by lazy {
 }
 
 private data class Insertion(
-  val index: Int, val char: Char,
+    val index: Int,
+    val char: Char,
 )
 
 @CheckResult
