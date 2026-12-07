@@ -32,8 +32,12 @@ plugins {
   // and can be updated via bin/toolchain-sync
   //
   // We should regularly update as JVM releases happen.
-  val isFoojayEnabled: Boolean = (System.getenv("PYAMSOFT_USE_FOOJAY").orEmpty() == "1")
-  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" apply isFoojayEnabled
+  // TODO(Peter): This flag will be renamed to PYAMSOFT_DEVELOPMENT_IDE
+  val isDevelopmentIDE: Boolean = (System.getenv("PYAMSOFT_USE_FOOJAY").orEmpty() == "1")
+
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" apply isDevelopmentIDE
+
+  id("com.github.skydoves.compose.hotswan.settings") version "2.4.1" apply isDevelopmentIDE
 }
 
 dependencyResolutionManagement {
