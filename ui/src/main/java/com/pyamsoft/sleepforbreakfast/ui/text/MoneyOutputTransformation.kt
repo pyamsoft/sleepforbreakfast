@@ -52,7 +52,7 @@ private fun alignInsertions(original: CharSequence, formatted: String): List<Ins
   return if (o < 0) insertions else null
 }
 
-class MoneyVisualTransformation : OutputTransformation {
+class MoneyOutputTransformation : OutputTransformation {
 
   override fun TextFieldBuffer.transformOutput() {
     val original = asCharSequence()

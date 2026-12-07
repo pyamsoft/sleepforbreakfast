@@ -43,7 +43,7 @@ import com.pyamsoft.sleepforbreakfast.db.automatic.DbAutomatic
 import com.pyamsoft.sleepforbreakfast.money.DATE_FORMATTER
 import com.pyamsoft.sleepforbreakfast.ui.LoadingState
 import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
-import com.pyamsoft.sleepforbreakfast.ui.text.MoneyVisualTransformation
+import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
 import java.time.LocalDate
 
 private enum class AutoContentTypes {
@@ -156,7 +156,7 @@ fun TransactionAutoScreen(
               ) {
                 val money =
                     remember(a.notificationAmountInCents) {
-                      MoneyVisualTransformation.format(a.notificationAmountInCents)
+                      MoneyOutputTransformation.format(a.notificationAmountInCents)
                     }
                 Text(
                     modifier =

@@ -26,8 +26,7 @@ plugins {
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.android.cacheFix)
 
-  // Not working yet with Kotlin 2.5
-  // alias(libs.plugins.hotswan.compiler)
+  alias(libs.plugins.hotswan.compiler)
 }
 
 android {

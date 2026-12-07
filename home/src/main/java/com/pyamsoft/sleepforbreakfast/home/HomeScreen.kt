@@ -72,7 +72,7 @@ import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
 import com.pyamsoft.sleepforbreakfast.ui.model.toDateRange
 import com.pyamsoft.sleepforbreakfast.ui.renderPYDroidExtras
-import com.pyamsoft.sleepforbreakfast.ui.text.MoneyVisualTransformation
+import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
 import java.time.Clock
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -288,7 +288,7 @@ private fun DateBreakdown(
   val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
   val totalPrice =
       remember(transactions, totalAmount) {
-        if (transactions.isEmpty()) "$0.00" else MoneyVisualTransformation.format(abs(totalAmount))
+        if (transactions.isEmpty()) "$0.00" else MoneyOutputTransformation.format(abs(totalAmount))
       }
 
   val zeroPriceColor = MaterialTheme.colorScheme.onPrimary
@@ -386,7 +386,7 @@ private fun Category(
   val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
   val totalPrice =
       remember(transactions, totalAmount) {
-        if (transactions.isEmpty()) "$0.00" else MoneyVisualTransformation.format(abs(totalAmount))
+        if (transactions.isEmpty()) "$0.00" else MoneyOutputTransformation.format(abs(totalAmount))
       }
 
   val zeroPriceColor = MaterialTheme.colorScheme.onPrimary

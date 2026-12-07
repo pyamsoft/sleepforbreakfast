@@ -54,7 +54,7 @@ import com.pyamsoft.sleepforbreakfast.transactions.TransactionViewState
 import com.pyamsoft.sleepforbreakfast.ui.DatePickerDialog
 import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
-import com.pyamsoft.sleepforbreakfast.ui.text.MoneyVisualTransformation
+import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
 import java.time.Clock
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -153,7 +153,7 @@ private fun Totals(
   val totalPrice =
       remember(totalAmount) {
         val t = abs(totalAmount)
-        return@remember if (t == 0L) "$0.00" else MoneyVisualTransformation.format(t)
+        return@remember if (t == 0L) "$0.00" else MoneyOutputTransformation.format(t)
       }
 
   val title =

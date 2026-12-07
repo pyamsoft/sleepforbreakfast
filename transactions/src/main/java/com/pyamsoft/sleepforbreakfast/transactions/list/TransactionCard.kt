@@ -52,7 +52,7 @@ import com.pyamsoft.sleepforbreakfast.money.add.AddCategories
 import com.pyamsoft.sleepforbreakfast.ui.COLOR_EARN
 import com.pyamsoft.sleepforbreakfast.ui.COLOR_SPEND
 import com.pyamsoft.sleepforbreakfast.ui.rememberCurrentLocale
-import com.pyamsoft.sleepforbreakfast.ui.text.MoneyVisualTransformation
+import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
 import java.time.Month
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -108,7 +108,7 @@ internal fun TransactionCard(
 
   val amount = transaction.amountInCents
   val priceString =
-      remember(amount) { if (amount <= 0) "$0.00" else MoneyVisualTransformation.format(amount) }
+      remember(amount) { if (amount <= 0) "$0.00" else MoneyOutputTransformation.format(amount) }
 
   val type = transaction.type
   val spendDirection = remember(type) { type.asDirection() }
