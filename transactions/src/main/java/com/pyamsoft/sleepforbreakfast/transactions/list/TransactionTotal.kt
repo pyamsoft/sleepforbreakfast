@@ -238,11 +238,11 @@ fun DateRangeBar(
 
   // Upon initial open, we save the date range because modification doesn't take effect until
   // both are valid
-  val (startDate, setStartDate) = remember { mutableStateOf(initialDateRange?.from) }
-  val (endDate, setEndDate) = remember { mutableStateOf(initialDateRange?.to) }
+  val [startDate, setStartDate] = remember { mutableStateOf(initialDateRange?.from) }
+  val [endDate, setEndDate] = remember { mutableStateOf(initialDateRange?.to) }
 
-  val (showStartDatePicker, setShowStartDatePicker) = remember { mutableStateOf(false) }
-  val (showEndDatePicker, setShowEndDatePicker) = remember { mutableStateOf(false) }
+  val [showStartDatePicker, setShowStartDatePicker] = remember { mutableStateOf(false) }
+  val [showEndDatePicker, setShowEndDatePicker] = remember { mutableStateOf(false) }
 
   val handleValidDateRangeSelected by rememberUpdatedState { start: LocalDate?, end: LocalDate? ->
     if (start != null && end != null) {

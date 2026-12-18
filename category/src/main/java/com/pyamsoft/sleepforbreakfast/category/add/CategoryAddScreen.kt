@@ -188,8 +188,8 @@ private fun ColorPickerDialog(
     onDismiss: () -> Unit,
 ) {
   val defaultColor = LocalCategoryContainerColor.current
-  val (renderKey, setRenderKey) = remember { mutableStateOf(IdGenerator.generate()) }
-  val (currentColor, setCurrentColor) = remember { mutableStateOf(defaultColor) }
+  val [renderKey, setRenderKey] = remember { mutableStateOf(IdGenerator.generate()) }
+  val [currentColor, setCurrentColor] = remember { mutableStateOf(defaultColor) }
 
   val handleReset by rememberUpdatedState {
     setCurrentColor(defaultColor)

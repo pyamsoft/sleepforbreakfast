@@ -515,7 +515,7 @@ fun AddCategories(
   val observer = LocalCategoryObserver.current
 
   // TODO move into VM
-  val (show, setShow) = rememberSaveable { mutableStateOf(false) }
+  val [show, setShow] = rememberSaveable { mutableStateOf(false) }
 
   val handleShow by rememberUpdatedState { setShow(true) }
   val handleHide by rememberUpdatedState { setShow(false) }
