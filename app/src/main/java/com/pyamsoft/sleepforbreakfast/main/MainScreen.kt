@@ -63,40 +63,46 @@ fun MainScreen(
     val [currentView, setCurrentPage] = rememberSaveable { mutableStateOf(MainView.LIST) }
     val allDestinations = remember { MainView.entries }
 
+    val isTransactions = page is MainPage.Transactions
+
     Scaffold(
         modifier = modifier,
         topBar = {
-            MainTopBar(
-                modifier = Modifier.fillMaxWidth(),
-                appName = appName,
-            )
+            if (!isTransactions) {
+                MainTopBar(
+                    modifier = Modifier.fillMaxWidth(),
+                    appName = appName,
+                )
+            }
         },
         bottomBar = {
-            MainBottomBar(
-                modifier = Modifier.fillMaxWidth(),
-                currentView = currentView,
-                allDestinations = allDestinations,
-                onDestinationChanged = { destination ->
-                    setCurrentPage(destination)
-                    when (destination) {
-                        MainView.LIST -> {
-                            onClosePage()
-                        }
+            if (!isTransactions) {
+                MainBottomBar(
+                    modifier = Modifier.fillMaxWidth(),
+                    currentView = currentView,
+                    allDestinations = allDestinations,
+                    onDestinationChanged = { destination ->
+                        setCurrentPage(destination)
+                        when (destination) {
+                            MainView.LIST -> {
+                                onClosePage()
+                            }
 
-                        MainView.CATEGORIES -> {
-                            onOpenPage(MainPage.Category)
-                        }
+                            MainView.CATEGORIES -> {
+                                onOpenPage(MainPage.Category)
+                            }
 
-                        MainView.AUTOMATIC -> {
-                            onOpenPage(MainPage.Automatic)
-                        }
+                            MainView.AUTOMATIC -> {
+                                onOpenPage(MainPage.Automatic)
+                            }
 
-                        MainView.SETTINGS -> {
-                            onOpenSettings()
+                            MainView.SETTINGS -> {
+                                onOpenSettings()
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
         },
     ) { pv ->
         val layoutDirection = LocalLayoutDirection.current
