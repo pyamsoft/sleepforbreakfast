@@ -109,8 +109,9 @@ fun MainScreen(
                         layoutDirection
                     ) { pv.calculateStartPadding(layoutDirection) },
                     end = remember(pv, layoutDirection) { pv.calculateEndPadding(layoutDirection) },
-                    top = pv.calculateTopPadding(),
                     bottom = pv.calculateBottomPadding(),
+                    // TODO once the bars are migrated we move this into the Entry specifics
+                    top = pv.calculateTopPadding(),
                 ),
             contentAlignment = Alignment.Center,
         ) {
