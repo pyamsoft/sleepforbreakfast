@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home
+package com.pyamsoft.sleepforbreakfast.main
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-private fun HomeToolbar(
+private fun MainToolbar(
     modifier: Modifier = Modifier,
     appName: String,
 ) {
@@ -54,7 +54,7 @@ private fun HomeToolbar(
 }
 
 @Composable
-fun HomeTopBar(
+fun MainTopBar(
     modifier: Modifier = Modifier,
     appName: String,
 ) {
@@ -68,7 +68,7 @@ fun HomeTopBar(
                 topEnd = ZeroCornerSize,
             ),
     ) {
-        HomeToolbar(
+        MainToolbar(
             modifier = Modifier.statusBarsPadding(),
             appName = appName,
         )
@@ -78,7 +78,7 @@ fun HomeTopBar(
 @Preview
 @Composable
 private fun PreviewMainTopBar() {
-    HomeTopBar(
+    MainTopBar(
         appName = "TEST",
     )
 }

@@ -16,24 +16,28 @@
 
 package com.pyamsoft.sleepforbreakfast.home
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
+import com.pyamsoft.pydroid.theme.keylines
 import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
-import com.pyamsoft.sleepforbreakfast.home.content.HomeContent
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
+import com.pyamsoft.sleepforbreakfast.ui.renderPYDroidExtras
 import java.time.Clock
+
+private enum class HomeContentTypes {
+    OPTIONS,
+    TRANSACTIONS,
+    EXTRAS,
+    BOTTOM_SPACER,
+}
 
 @Composable
 fun HomeScreen(
@@ -41,79 +45,62 @@ fun HomeScreen(
     clock: Clock,
     state: HomeViewState,
     appName: String,
+    onOpenSettings: () -> Unit,
     onToggleExpanded: () -> Unit,
     onOpenNotificationListenerSettings: () -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenTransactions: (DbCategory, TransactionDateRange?) -> Unit,
-    onOpenHome: () -> Unit,
-    onOpenSettings: () -> Unit,
     onOpenCategories: () -> Unit,
     onOpenAutomatics: () -> Unit,
 ) {
-    // TODO clean up this shit lol
-    val [currentView, setCurrentPage] = rememberSaveable { mutableStateOf(HomeView.LIST) }
-    val allDestinations = remember { HomeView.entries }
+    Column(
+        modifier =
+            modifier,
+    ) {
+        Spacer(modifier = Modifier.statusBarsPadding())
+        HomeHeader(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = MaterialTheme.keylines.content),
+            appName = appName,
+            onOpenSettings = onOpenSettings,
+        )
 
-    Scaffold(modifier = modifier,
-        topBar = {
-            HomeTopBar(
-                modifier = Modifier.fillMaxWidth(),
-                appName = appName,
-            )
-        },
-        bottomBar = {
-            HomeBottomBar(
-                modifier = Modifier.fillMaxWidth(),
-                currentView = currentView,
-                allDestinations = allDestinations,
-                onDestinationChanged = {destination ->
-                        when (destination) {
-                            HomeView.LIST -> {
-                                onOpenHome()
-                            }
+        LazyColumn {
+            renderPYDroidExtras()
 
-                            HomeView.CATEGORIES -> {
-                                onOpenCategories()
-                            }
+            item(contentType = HomeContentTypes.OPTIONS) {
+                HomeOptions(
+                    modifier = Modifier.fillMaxWidth(),
+                    state = state,
+                    appName = appName,
+                    onToggleExpanded = onToggleExpanded,
+                    onOpenNotificationListenerSettings = onOpenNotificationListenerSettings,
+                )
+            }
 
-                            HomeView.AUTOMATIC -> {
-                                onOpenAutomatics()
-                            }
+            item(contentType = HomeContentTypes.TRANSACTIONS) {
+                HomeCategories(
+                    modifier = Modifier.fillMaxWidth(),
+                    clock = clock,
+                    state = state,
+                    onOpenAllTransactions = { onOpenAllTransactions(null) },
+                    onOpenCategory = { onOpenTransactions(it, null) },
+                    onOpenBreakdown = onOpenAllTransactions,
+                )
+            }
 
-                            HomeView.SETTINGS -> {
-                                onOpenSettings()
-                            }
-                    }
-                },
-            )
-        },
-        ) { pv ->
-        val layoutDirection = LocalLayoutDirection.current
-        Box(
-            modifier =
-                Modifier.padding(
-                    // Do NOT use bottom padding so that we can "full bleed" into the nav bar
-                    start = remember(
-                        pv,
-                        layoutDirection
-                    ) { pv.calculateStartPadding(layoutDirection) },
-                    end = remember(pv, layoutDirection) { pv.calculateEndPadding(layoutDirection) },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            HomeContent(
-                modifier = Modifier.fillMaxSize(),
-                clock = clock,
-                state = state,
-                appName = appName,
-                onOpenSettings = onOpenSettings,
-                onOpenAllTransactions = onOpenAllTransactions,
-                onOpenTransactions = onOpenTransactions,
-                onOpenCategories = onOpenCategories,
-                onOpenAutomatics = onOpenAutomatics,
-                onToggleExpanded = onToggleExpanded,
-                onOpenNotificationListenerSettings = onOpenNotificationListenerSettings,
-            )
+            item(contentType = HomeContentTypes.EXTRAS) {
+                HomeExtras(
+                    modifier = Modifier.fillMaxWidth(),
+                    onOpenCategories = onOpenCategories,
+                    onOpenAutomatics = onOpenAutomatics,
+                )
+            }
+
+            item(contentType = HomeContentTypes.BOTTOM_SPACER) {
+                Spacer(modifier = Modifier.navigationBarsPadding())
+            }
         }
     }
 }

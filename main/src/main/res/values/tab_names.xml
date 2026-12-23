@@ -15,8 +15,8 @@
   -->
 
 <resources>
-  <string name="home_tab_name_list" >Transactions</string>
-    <string name="home_tab_name_catgories" >Categories</string>
-    <string name="home_tab_name_automatic" >Automatics</string>
-    <string name="home_tab_name_settings" >Settings</string>
+  <string name="main_tab_name_list" >Transactions</string>
+    <string name="main_tab_name_catgories" >Categories</string>
+    <string name="main_tab_name_automatic" >Automatics</string>
+    <string name="main_tab_name_settings" >Settings</string>
 </resources>

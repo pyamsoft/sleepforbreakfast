@@ -59,7 +59,6 @@ internal fun HomeEntry(
       onOpenSettings = onOpenSettings,
       onOpenAllTransactions = onOpenAllTransactions,
       onOpenTransactions = onOpenTransactions,
-      onOpenHome = { onOpenPage(MainPage.Home) },
       onOpenCategories = { onOpenPage(MainPage.Category) },
       onOpenAutomatics = { onOpenPage(MainPage.Automatic) },
       onToggleExpanded = { viewModel.handleToggleExplanation() },

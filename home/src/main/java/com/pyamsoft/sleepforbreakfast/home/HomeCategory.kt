@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home.content
+package com.pyamsoft.sleepforbreakfast.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -26,37 +26,42 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
 import com.pyamsoft.pydroid.theme.keylines
 import com.pyamsoft.pydroid.ui.defaults.TypographyDefaults
+import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
 import com.pyamsoft.sleepforbreakfast.db.transaction.DbTransaction
 import com.pyamsoft.sleepforbreakfast.db.transaction.SpendDirection
 import com.pyamsoft.sleepforbreakfast.money.calculateTotalTransactionAmount
 import com.pyamsoft.sleepforbreakfast.money.calculateTotalTransactionDirection
 import com.pyamsoft.sleepforbreakfast.ui.COLOR_EARN
 import com.pyamsoft.sleepforbreakfast.ui.COLOR_SPEND
-import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
-import com.pyamsoft.sleepforbreakfast.ui.model.toDateRange
+import com.pyamsoft.sleepforbreakfast.ui.complement
 import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
-import java.time.Clock
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import kotlin.math.abs
 
-internal enum class DateBreakdownType {
-    DAILY,
-    WEEKLY,
-    MONTHLY,
-}
-
 @Composable
-internal fun DateBreakdown(
+internal fun HomeCategory(
     modifier: Modifier = Modifier,
+    category: DbCategory,
     transactions: Set<DbTransaction>,
-    clock: Clock,
-    type: DateBreakdownType,
-    onOpen: (TransactionDateRange) -> Unit,
+    onOpen: (DbCategory) -> Unit,
 ) {
+    val defaultContainerColor = MaterialTheme.colorScheme.surface
+    val defaultContentColor = MaterialTheme.colorScheme.onSurface
+    val containerColor =
+        remember(category, defaultContainerColor) {
+            if (category.color == 0L) defaultContainerColor else Color(category.color.toULong())
+        }
+    val contentColor =
+        remember(category, defaultContentColor) {
+            if (category.color == 0L) defaultContentColor
+            else Color(category.color.toULong()).complement
+        }
+
+    val fontStyle = remember(category) { if (category.id.isEmpty) FontStyle.Italic else null }
+
     val totalAmount = remember(transactions) { transactions.calculateTotalTransactionAmount() }
     val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
     val totalPrice =
@@ -78,54 +83,24 @@ internal fun DateBreakdown(
             }
         }
 
-    val today = remember(clock) { LocalDate.now(clock) }
-
-    val rangeName =
-        remember(type) {
-            when (type) {
-                DateBreakdownType.DAILY -> "Last 24h"
-                DateBreakdownType.WEEKLY -> "Last 7 Days"
-                DateBreakdownType.MONTHLY -> "Last 30 Days"
-            }
-        }
-
-    val startOfRange =
-        remember(type, today) {
-            when (type) {
-                DateBreakdownType.DAILY -> today.minusDays(1)
-                DateBreakdownType.WEEKLY -> today.minusDays(7)
-                DateBreakdownType.MONTHLY -> today.minusDays(30)
-            }
-        }
-
-    val dateRange = remember(startOfRange, today) { startOfRange.toDateRange(today) }
-
-    val dateRangeFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT) }
-
     Card(
         modifier = modifier,
         elevation = CardDefaults.elevatedCardElevation(),
-        colors = CardDefaults.elevatedCardColors(),
+        colors =
+            CardDefaults.elevatedCardColors(
+                containerColor = containerColor,
+                contentColor = contentColor,
+            ),
     ) {
         Column(
             modifier = Modifier
-                .clickable { onOpen(dateRange) }
+                .clickable { onOpen(category) }
                 .padding(MaterialTheme.keylines.content),
         ) {
-            Text(style = MaterialTheme.typography.headlineSmall, text = rangeName)
-
             Text(
-                style = MaterialTheme.typography.bodySmall,
-                text =
-                    remember(today, type, dateRange, dateRangeFormatter) {
-                        if (dateRange.from == dateRange.to) {
-                            return@remember dateRangeFormatter.format(today)
-                        }
-
-                        val start = dateRangeFormatter.format(dateRange.from)
-                        val end = dateRangeFormatter.format(dateRange.to)
-                        return@remember "$start - $end"
-                    },
+                style = MaterialTheme.typography.headlineSmall,
+                text = category.name,
+                fontStyle = fontStyle,
             )
 
             Text(

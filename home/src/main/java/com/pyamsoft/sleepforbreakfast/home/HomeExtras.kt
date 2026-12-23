@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home.content
+package com.pyamsoft.sleepforbreakfast.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home.content
+package com.pyamsoft.sleepforbreakfast.home
 
 import androidx.annotation.CheckResult
 import androidx.compose.animation.Crossfade
@@ -43,7 +43,6 @@ import com.pyamsoft.pydroid.ui.util.collectAsStateListWithLifecycle
 import com.pyamsoft.pydroid.ui.util.collectAsStateMapWithLifecycle
 import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
 import com.pyamsoft.sleepforbreakfast.db.transaction.DbTransaction
-import com.pyamsoft.sleepforbreakfast.home.HomeViewState
 import com.pyamsoft.sleepforbreakfast.ui.LoadingState
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
 import java.time.Clock

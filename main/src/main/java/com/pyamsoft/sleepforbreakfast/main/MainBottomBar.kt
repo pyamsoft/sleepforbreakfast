@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home
+package com.pyamsoft.sleepforbreakfast.main
 
 import androidx.annotation.CheckResult
 import androidx.compose.animation.CapturedAnimatedVisibility
@@ -43,15 +43,15 @@ import com.pyamsoft.sleepforbreakfast.ui.surfaceAlpha
 
 @Composable
 @CheckResult
-private fun rememberAllDestinations(): List<HomeView> {
-  return remember { HomeView.entries.toMutableStateList() }
+private fun rememberAllDestinations(): List<MainView> {
+  return remember { MainView.entries.toMutableStateList() }
 }
 
 @Composable
-private fun HomeNavigationBar(
-    currentView: HomeView,
-    allDestinations: List<HomeView>,
-    onDestinationChanged: (HomeView) -> Unit,
+private fun MainNavigationBar(
+    currentView: MainView,
+    allDestinations: List<MainView>,
+    onDestinationChanged: (MainView) -> Unit,
 ) {
   for (tab in allDestinations) {
     val isSelected =
@@ -62,7 +62,7 @@ private fun HomeNavigationBar(
         tab == currentView
       }
 
-    HomeDestination(
+    MainDestination(
       destination = tab,
       isSelected = isSelected,
       onSelected = { onDestinationChanged(tab) },
@@ -71,9 +71,9 @@ private fun HomeNavigationBar(
 }
 
 @Composable
-private fun HomeDestination(
+private fun MainDestination(
   modifier: Modifier = Modifier,
-  destination: HomeView,
+  destination: MainView,
   isSelected: Boolean,
   onSelected: () -> Unit,
 ) {
@@ -114,11 +114,11 @@ private fun HomeDestination(
 }
 
 @Composable
-fun HomeBottomBar(
+fun MainBottomBar(
     modifier: Modifier = Modifier,
-    currentView: HomeView,
-    allDestinations: List<HomeView>,
-    onDestinationChanged: (HomeView) -> Unit,
+    currentView: MainView,
+    allDestinations: List<MainView>,
+    onDestinationChanged: (MainView) -> Unit,
 ) {
   Column(
       modifier = modifier,
@@ -134,7 +134,7 @@ fun HomeBottomBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         containerColor = MaterialTheme.colorScheme.primary,
     ) {
-      HomeNavigationBar(
+      MainNavigationBar(
           currentView = currentView,
           allDestinations = allDestinations,
           onDestinationChanged = onDestinationChanged,
@@ -145,10 +145,10 @@ fun HomeBottomBar(
 
 @Preview
 @Composable
-private fun PreviewHomeBottomBar() {
+private fun PreviewMainBottomBar() {
   val allDestinations = rememberAllDestinations()
-  HomeBottomBar(
-      currentView = HomeView.LIST,
+  MainBottomBar(
+      currentView = MainView.LIST,
       allDestinations = allDestinations,
       onDestinationChanged = {},
   )
