@@ -19,19 +19,19 @@ package com.pyamsoft.sleepforbreakfast.main
 import androidx.compose.runtime.Stable
 import com.pyamsoft.pydroid.arch.UiViewState
 import com.pyamsoft.sleepforbreakfast.core.ActivityScope
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Inject
 
 @Stable
 interface MainViewState : UiViewState {
   val isSettingsOpen: StateFlow<Boolean>
-  val page: StateFlow<MainPage?>
+  val page: StateFlow<MainPage>
 }
 
 @Stable
 @ActivityScope
 class MutableMainViewState @Inject internal constructor() : MainViewState {
   override val isSettingsOpen = MutableStateFlow(false)
-  override val page = MutableStateFlow<MainPage?>(null)
+  override val page = MutableStateFlow<MainPage>(MainPage.Home)
 }

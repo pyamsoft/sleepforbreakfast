@@ -47,22 +47,24 @@ fun MainScreen(
   val isSettingsOpen by state.isSettingsOpen.collectAsStateWithLifecycle()
   val page by state.page.collectAsStateWithLifecycle()
 
+    // TODO Move the scaffold from Home into Main
+
   Crossfade(
       label = "Main",
       targetState = page,
   ) { p ->
-    if (p == null) {
-      HomeEntry(
-          modifier = modifier,
-          clock = clock,
-          appName = appName,
-          onOpenTransactions = onOpenTransactions,
-          onOpenAllTransactions = onOpenAllTransactions,
-          onOpenSettings = onOpenSettings,
-          onOpenPage = onOpenPage,
-      )
-    } else {
       when (p) {
+          is MainPage.Home -> {
+              HomeEntry(
+                  modifier = modifier,
+                  clock = clock,
+                  appName = appName,
+                  onOpenTransactions = onOpenTransactions,
+                  onOpenAllTransactions = onOpenAllTransactions,
+                  onOpenSettings = onOpenSettings,
+                  onOpenPage = onOpenPage,
+              )
+          }
         is MainPage.Transactions -> {
           TransactionEntry(
               modifier = modifier,
@@ -83,7 +85,6 @@ fun MainScreen(
           )
         }
       }
-    }
   }
 
   if (isSettingsOpen) {

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home
+package com.pyamsoft.sleepforbreakfast.home.content
 
 import androidx.compose.animation.CapturedAnimatedVisibility
 import androidx.compose.foundation.border
@@ -46,6 +46,7 @@ import com.pyamsoft.pydroid.theme.keylines
 import com.pyamsoft.pydroid.ui.haptics.LocalHapticManager
 import com.pyamsoft.pydroid.ui.uri.rememberUriHandler
 import com.pyamsoft.sleepforbreakfast.core.PRIVACY_POLICY_URL
+import com.pyamsoft.sleepforbreakfast.home.HomeViewState
 
 private const val PRIVACY_POLICY_TEXT = "Privacy Policy"
 

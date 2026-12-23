@@ -36,18 +36,16 @@ internal constructor(
         val s = state
 
         registry.registerProvider(KEY_SETTINGS) { s.isSettingsOpen.value }.also { add(it) }
-        registry
+
+          val page = s.page.value
+          registry
             .registerProvider(KEY_PAGE) {
-              val p = s.page.value
-              if (p == null) {
-                return@registerProvider null
-              } else {
-                return@registerProvider when (p) {
-                  is MainPage.Category -> p::class.java.name
-                  is MainPage.Automatic -> p::class.java.name
-                  is MainPage.Transactions -> p.toBundleable()
+                when (page) {
+                  is MainPage.Home -> page::class.java.name
+                  is MainPage.Category -> page::class.java.name
+                  is MainPage.Automatic -> page::class.java.name
+                  is MainPage.Transactions -> page.toBundleable()
                 }
-              }
             }
             .also { add(it) }
       }
@@ -79,7 +77,7 @@ internal constructor(
   }
 
   fun handleClosePage() {
-    state.page.value = null
+    state.page.value = MainPage.Home
   }
 
   fun handleOpenTransactions(category: DbCategory, range: TransactionDateRange?) {

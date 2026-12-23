@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.home
+package com.pyamsoft.sleepforbreakfast.home.content
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
