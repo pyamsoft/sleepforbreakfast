@@ -46,16 +46,9 @@ private fun getLightModeColor(): Int {
 @Composable
 internal fun ComponentActivity.SystemBars(
     isDarkMode: Boolean,
-    isDarkIcons: Boolean,
+    isDarkNavigationIcons: Boolean,
+    isDarkStatusIcons: Boolean,
 ) {
-  val darkIcons =
-      remember(
-          isDarkMode,
-          isDarkIcons,
-      ) {
-        if (isDarkMode) false else isDarkIcons
-      }
-
   val view = LocalView.current
   val w = window
   val controller =
@@ -67,7 +60,8 @@ internal fun ComponentActivity.SystemBars(
       }
   LaunchedEffect(
       isDarkMode,
-      darkIcons,
+      isDarkNavigationIcons,
+      isDarkStatusIcons,
       controller,
   ) {
     val statusStyle =
@@ -81,7 +75,7 @@ internal fun ComponentActivity.SystemBars(
         statusBarStyle = statusStyle,
         navigationBarStyle = navStyle,
     )
-    controller.isAppearanceLightStatusBars = darkIcons
-    controller.isAppearanceLightNavigationBars = isDarkMode
+    controller.isAppearanceLightStatusBars = isDarkStatusIcons
+    controller.isAppearanceLightNavigationBars = isDarkNavigationIcons
   }
 }

@@ -62,10 +62,29 @@ internal fun ComponentActivity.MainEntry(
   val clock = rememberNotNull(component.clock)
 
   val page by viewModel.page.collectAsStateWithLifecycle()
-  val isDarkIcons = remember(page) { page == null }
+  val isDarkMode = theme.getSystemDarkMode()
+  val isDarkNavigationIcons =
+      remember(
+          page,
+          isDarkMode,
+      ) {
+        val isTransactions = page is MainPage.Transactions
+        return@remember !isTransactions && isDarkMode
+      }
+
+  val isDarkStatusIcons =
+      remember(
+          page,
+          isDarkMode,
+      ) {
+        val isHome = page is MainPage.Home
+        return@remember !isHome && isDarkMode
+      }
+
   SystemBars(
-      isDarkMode = theme.getSystemDarkMode(),
-      isDarkIcons = isDarkIcons,
+      isDarkMode = isDarkMode,
+      isDarkStatusIcons = isDarkStatusIcons,
+      isDarkNavigationIcons = isDarkNavigationIcons,
   )
 
   MountHooks(
@@ -85,6 +104,7 @@ internal fun ComponentActivity.MainEntry(
     MainScreen(
         modifier = modifier,
         clock = clock,
+        isDarkNavigationIcons = isDarkNavigationIcons,
         appName = appName,
         state = viewModel,
         onOpenSettings = { viewModel.handleOpenSettings() },

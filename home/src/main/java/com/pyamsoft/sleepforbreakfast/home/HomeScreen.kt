@@ -33,10 +33,10 @@ import com.pyamsoft.sleepforbreakfast.ui.renderPYDroidExtras
 import java.time.Clock
 
 private enum class HomeContentTypes {
-    OPTIONS,
-    TRANSACTIONS,
-    EXTRAS,
-    BOTTOM_SPACER,
+  OPTIONS,
+  TRANSACTIONS,
+  EXTRAS,
+  BOTTOM_SPACER,
 }
 
 @Composable
@@ -53,54 +53,51 @@ fun HomeScreen(
     onOpenCategories: () -> Unit,
     onOpenAutomatics: () -> Unit,
 ) {
-    Column(
-        modifier =
-            modifier,
-    ) {
-        Spacer(modifier = Modifier.statusBarsPadding())
-        HomeHeader(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = MaterialTheme.keylines.content),
+  Column(
+      modifier = modifier,
+  ) {
+    Spacer(modifier = Modifier.statusBarsPadding())
+    HomeHeader(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = MaterialTheme.keylines.content),
+        appName = appName,
+        onOpenSettings = onOpenSettings,
+    )
+
+    LazyColumn {
+      renderPYDroidExtras()
+
+      item(contentType = HomeContentTypes.OPTIONS) {
+        HomeOptions(
+            modifier = Modifier.fillMaxWidth(),
+            state = state,
             appName = appName,
-            onOpenSettings = onOpenSettings,
+            onToggleExpanded = onToggleExpanded,
+            onOpenNotificationListenerSettings = onOpenNotificationListenerSettings,
         )
+      }
 
-        LazyColumn {
-            renderPYDroidExtras()
+      item(contentType = HomeContentTypes.TRANSACTIONS) {
+        HomeCategories(
+            modifier = Modifier.fillMaxWidth(),
+            clock = clock,
+            state = state,
+            onOpenAllTransactions = { onOpenAllTransactions(null) },
+            onOpenCategory = { onOpenTransactions(it, null) },
+            onOpenBreakdown = onOpenAllTransactions,
+        )
+      }
 
-            item(contentType = HomeContentTypes.OPTIONS) {
-                HomeOptions(
-                    modifier = Modifier.fillMaxWidth(),
-                    state = state,
-                    appName = appName,
-                    onToggleExpanded = onToggleExpanded,
-                    onOpenNotificationListenerSettings = onOpenNotificationListenerSettings,
-                )
-            }
+      item(contentType = HomeContentTypes.EXTRAS) {
+        HomeExtras(
+            modifier = Modifier.fillMaxWidth(),
+            onOpenCategories = onOpenCategories,
+            onOpenAutomatics = onOpenAutomatics,
+        )
+      }
 
-            item(contentType = HomeContentTypes.TRANSACTIONS) {
-                HomeCategories(
-                    modifier = Modifier.fillMaxWidth(),
-                    clock = clock,
-                    state = state,
-                    onOpenAllTransactions = { onOpenAllTransactions(null) },
-                    onOpenCategory = { onOpenTransactions(it, null) },
-                    onOpenBreakdown = onOpenAllTransactions,
-                )
-            }
-
-            item(contentType = HomeContentTypes.EXTRAS) {
-                HomeExtras(
-                    modifier = Modifier.fillMaxWidth(),
-                    onOpenCategories = onOpenCategories,
-                    onOpenAutomatics = onOpenAutomatics,
-                )
-            }
-
-            item(contentType = HomeContentTypes.BOTTOM_SPACER) {
-                Spacer(modifier = Modifier.navigationBarsPadding())
-            }
-        }
+      item(contentType = HomeContentTypes.BOTTOM_SPACER) {
+        Spacer(modifier = Modifier.navigationBarsPadding())
+      }
     }
+  }
 }

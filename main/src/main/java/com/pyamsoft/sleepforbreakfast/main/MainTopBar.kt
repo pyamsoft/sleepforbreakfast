@@ -35,22 +35,22 @@ private fun MainToolbar(
     modifier: Modifier = Modifier,
     appName: String,
 ) {
-    val contentColor = LocalContentColor.current
-    TopAppBar(
-        modifier = modifier.fillMaxWidth(),
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                titleContentColor = contentColor,
-                navigationIconContentColor = contentColor,
-                actionIconContentColor = contentColor,
-            ),
-        title = {
-            Text(
-                text = appName,
-            )
-        },
-    )
+  val contentColor = LocalContentColor.current
+  TopAppBar(
+      modifier = modifier.fillMaxWidth(),
+      colors =
+          TopAppBarDefaults.topAppBarColors(
+              containerColor = Color.Transparent,
+              titleContentColor = contentColor,
+              navigationIconContentColor = contentColor,
+              actionIconContentColor = contentColor,
+          ),
+      title = {
+        Text(
+            text = appName,
+        )
+      },
+  )
 }
 
 @Composable
@@ -58,27 +58,27 @@ fun MainTopBar(
     modifier: Modifier = Modifier,
     appName: String,
 ) {
-    Surface(
-        modifier = modifier,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
-        color = MaterialTheme.colorScheme.primary,
-        shape =
-            MaterialTheme.shapes.large.copy(
-                topStart = ZeroCornerSize,
-                topEnd = ZeroCornerSize,
-            ),
-    ) {
-        MainToolbar(
-            modifier = Modifier.statusBarsPadding(),
-            appName = appName,
-        )
-    }
+  Surface(
+      modifier = modifier,
+      contentColor = MaterialTheme.colorScheme.onPrimary,
+      color = MaterialTheme.colorScheme.primary,
+      shape =
+          MaterialTheme.shapes.large.copy(
+              topStart = ZeroCornerSize,
+              topEnd = ZeroCornerSize,
+          ),
+  ) {
+    MainToolbar(
+        modifier = Modifier.statusBarsPadding(),
+        appName = appName,
+    )
+  }
 }
 
 @Preview
 @Composable
 private fun PreviewMainTopBar() {
-    MainTopBar(
-        appName = "TEST",
-    )
+  MainTopBar(
+      appName = "TEST",
+  )
 }

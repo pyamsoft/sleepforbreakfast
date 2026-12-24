@@ -48,69 +48,69 @@ internal fun HomeCategory(
     transactions: Set<DbTransaction>,
     onOpen: (DbCategory) -> Unit,
 ) {
-    val defaultContainerColor = MaterialTheme.colorScheme.surface
-    val defaultContentColor = MaterialTheme.colorScheme.onSurface
-    val containerColor =
-        remember(category, defaultContainerColor) {
-            if (category.color == 0L) defaultContainerColor else Color(category.color.toULong())
-        }
-    val contentColor =
-        remember(category, defaultContentColor) {
-            if (category.color == 0L) defaultContentColor
-            else Color(category.color.toULong()).complement
-        }
+  val defaultContainerColor = MaterialTheme.colorScheme.surface
+  val defaultContentColor = MaterialTheme.colorScheme.onSurface
+  val containerColor =
+      remember(category, defaultContainerColor) {
+        if (category.color == 0L) defaultContainerColor else Color(category.color.toULong())
+      }
+  val contentColor =
+      remember(category, defaultContentColor) {
+        if (category.color == 0L) defaultContentColor
+        else Color(category.color.toULong()).complement
+      }
 
-    val fontStyle = remember(category) { if (category.id.isEmpty) FontStyle.Italic else null }
+  val fontStyle = remember(category) { if (category.id.isEmpty) FontStyle.Italic else null }
 
-    val totalAmount = remember(transactions) { transactions.calculateTotalTransactionAmount() }
-    val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
-    val totalPrice =
-        remember(transactions, totalAmount) {
-            if (transactions.isEmpty()) "$0.00" else MoneyOutputTransformation.format(
+  val totalAmount = remember(transactions) { transactions.calculateTotalTransactionAmount() }
+  val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
+  val totalPrice =
+      remember(transactions, totalAmount) {
+        if (transactions.isEmpty()) "$0.00"
+        else
+            MoneyOutputTransformation.format(
                 abs(
-                    totalAmount
-                )
+                    totalAmount,
+                ),
             )
-        }
+      }
 
-    val zeroPriceColor = MaterialTheme.colorScheme.onPrimary
-    val priceColor =
-        remember(totalDirection, zeroPriceColor) {
-            when (totalDirection) {
-                SpendDirection.NONE -> zeroPriceColor
-                SpendDirection.SPEND -> COLOR_SPEND
-                SpendDirection.EARN -> COLOR_EARN
-            }
+  val zeroPriceColor = MaterialTheme.colorScheme.onPrimary
+  val priceColor =
+      remember(totalDirection, zeroPriceColor) {
+        when (totalDirection) {
+          SpendDirection.NONE -> zeroPriceColor
+          SpendDirection.SPEND -> COLOR_SPEND
+          SpendDirection.EARN -> COLOR_EARN
         }
+      }
 
-    Card(
-        modifier = modifier,
-        elevation = CardDefaults.elevatedCardElevation(),
-        colors =
-            CardDefaults.elevatedCardColors(
-                containerColor = containerColor,
-                contentColor = contentColor,
-            ),
+  Card(
+      modifier = modifier,
+      elevation = CardDefaults.elevatedCardElevation(),
+      colors =
+          CardDefaults.elevatedCardColors(
+              containerColor = containerColor,
+              contentColor = contentColor,
+          ),
+  ) {
+    Column(
+        modifier = Modifier.clickable { onOpen(category) }.padding(MaterialTheme.keylines.content),
     ) {
-        Column(
-            modifier = Modifier
-                .clickable { onOpen(category) }
-                .padding(MaterialTheme.keylines.content),
-        ) {
-            Text(
-                style = MaterialTheme.typography.headlineSmall,
-                text = category.name,
-                fontStyle = fontStyle,
-            )
+      Text(
+          style = MaterialTheme.typography.headlineSmall,
+          text = category.name,
+          fontStyle = fontStyle,
+      )
 
-            Text(
-                modifier = Modifier.padding(top = MaterialTheme.keylines.baseline),
-                style =
-                    MaterialTheme.typography.bodyLarge.copy(
-                        color = priceColor.copy(alpha = TypographyDefaults.ALPHA_DISABLED),
-                    ),
-                text = totalPrice,
-            )
-        }
+      Text(
+          modifier = Modifier.padding(top = MaterialTheme.keylines.baseline),
+          style =
+              MaterialTheme.typography.bodyLarge.copy(
+                  color = priceColor.copy(alpha = TypographyDefaults.ALPHA_DISABLED),
+              ),
+          text = totalPrice,
+      )
     }
+  }
 }

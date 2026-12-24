@@ -37,15 +37,15 @@ internal constructor(
 
         registry.registerProvider(KEY_SETTINGS) { s.isSettingsOpen.value }.also { add(it) }
 
-          val page = s.page.value
-          registry
+        val page = s.page.value
+        registry
             .registerProvider(KEY_PAGE) {
-                when (page) {
-                  is MainPage.Home -> page::class.java.name
-                  is MainPage.Category -> page::class.java.name
-                  is MainPage.Automatic -> page::class.java.name
-                  is MainPage.Transactions -> page.toBundleable()
-                }
+              when (page) {
+                is MainPage.Home -> page::class.java.name
+                is MainPage.Category -> page::class.java.name
+                is MainPage.Automatic -> page::class.java.name
+                is MainPage.Transactions -> page.toBundleable()
+              }
             }
             .also { add(it) }
       }

@@ -44,9 +44,9 @@ import java.time.format.FormatStyle
 import kotlin.math.abs
 
 internal enum class DateBreakdownType {
-    DAILY,
-    WEEKLY,
-    MONTHLY,
+  DAILY,
+  WEEKLY,
+  MONTHLY,
 }
 
 @Composable
@@ -57,85 +57,85 @@ internal fun DateBreakdown(
     type: DateBreakdownType,
     onOpen: (TransactionDateRange) -> Unit,
 ) {
-    val totalAmount = remember(transactions) { transactions.calculateTotalTransactionAmount() }
-    val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
-    val totalPrice =
-        remember(transactions, totalAmount) {
-            if (transactions.isEmpty()) "$0.00" else MoneyOutputTransformation.format(
+  val totalAmount = remember(transactions) { transactions.calculateTotalTransactionAmount() }
+  val totalDirection = remember(totalAmount) { totalAmount.calculateTotalTransactionDirection() }
+  val totalPrice =
+      remember(transactions, totalAmount) {
+        if (transactions.isEmpty()) "$0.00"
+        else
+            MoneyOutputTransformation.format(
                 abs(
-                    totalAmount
-                )
+                    totalAmount,
+                ),
             )
+      }
+
+  val zeroPriceColor = MaterialTheme.colorScheme.onPrimary
+  val priceColor =
+      remember(totalDirection, zeroPriceColor) {
+        when (totalDirection) {
+          SpendDirection.NONE -> zeroPriceColor
+          SpendDirection.SPEND -> COLOR_SPEND
+          SpendDirection.EARN -> COLOR_EARN
         }
+      }
 
-    val zeroPriceColor = MaterialTheme.colorScheme.onPrimary
-    val priceColor =
-        remember(totalDirection, zeroPriceColor) {
-            when (totalDirection) {
-                SpendDirection.NONE -> zeroPriceColor
-                SpendDirection.SPEND -> COLOR_SPEND
-                SpendDirection.EARN -> COLOR_EARN
-            }
+  val today = remember(clock) { LocalDate.now(clock) }
+
+  val rangeName =
+      remember(type) {
+        when (type) {
+          DateBreakdownType.DAILY -> "Last 24h"
+          DateBreakdownType.WEEKLY -> "Last 7 Days"
+          DateBreakdownType.MONTHLY -> "Last 30 Days"
         }
+      }
 
-    val today = remember(clock) { LocalDate.now(clock) }
-
-    val rangeName =
-        remember(type) {
-            when (type) {
-                DateBreakdownType.DAILY -> "Last 24h"
-                DateBreakdownType.WEEKLY -> "Last 7 Days"
-                DateBreakdownType.MONTHLY -> "Last 30 Days"
-            }
+  val startOfRange =
+      remember(type, today) {
+        when (type) {
+          DateBreakdownType.DAILY -> today.minusDays(1)
+          DateBreakdownType.WEEKLY -> today.minusDays(7)
+          DateBreakdownType.MONTHLY -> today.minusDays(30)
         }
+      }
 
-    val startOfRange =
-        remember(type, today) {
-            when (type) {
-                DateBreakdownType.DAILY -> today.minusDays(1)
-                DateBreakdownType.WEEKLY -> today.minusDays(7)
-                DateBreakdownType.MONTHLY -> today.minusDays(30)
-            }
-        }
+  val dateRange = remember(startOfRange, today) { startOfRange.toDateRange(today) }
 
-    val dateRange = remember(startOfRange, today) { startOfRange.toDateRange(today) }
+  val dateRangeFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT) }
 
-    val dateRangeFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT) }
-
-    Card(
-        modifier = modifier,
-        elevation = CardDefaults.elevatedCardElevation(),
-        colors = CardDefaults.elevatedCardColors(),
+  Card(
+      modifier = modifier,
+      elevation = CardDefaults.elevatedCardElevation(),
+      colors = CardDefaults.elevatedCardColors(),
+  ) {
+    Column(
+        modifier = Modifier.clickable { onOpen(dateRange) }.padding(MaterialTheme.keylines.content),
     ) {
-        Column(
-            modifier = Modifier
-                .clickable { onOpen(dateRange) }
-                .padding(MaterialTheme.keylines.content),
-        ) {
-            Text(style = MaterialTheme.typography.headlineSmall, text = rangeName)
+      Text(style = MaterialTheme.typography.headlineSmall, text = rangeName)
 
-            Text(
-                style = MaterialTheme.typography.bodySmall,
-                text =
-                    remember(today, type, dateRange, dateRangeFormatter) {
-                        if (dateRange.from == dateRange.to) {
-                            return@remember dateRangeFormatter.format(today)
-                        }
+      Text(
+          style = MaterialTheme.typography.bodySmall,
+          text =
+              remember(today, type, dateRange, dateRangeFormatter) {
+                if (dateRange.from == dateRange.to) {
+                  return@remember dateRangeFormatter.format(today)
+                }
 
-                        val start = dateRangeFormatter.format(dateRange.from)
-                        val end = dateRangeFormatter.format(dateRange.to)
-                        return@remember "$start - $end"
-                    },
-            )
+                val start = dateRangeFormatter.format(dateRange.from)
+                val end = dateRangeFormatter.format(dateRange.to)
+                return@remember "$start - $end"
+              },
+      )
 
-            Text(
-                modifier = Modifier.padding(top = MaterialTheme.keylines.baseline),
-                style =
-                    MaterialTheme.typography.bodyLarge.copy(
-                        color = priceColor.copy(alpha = TypographyDefaults.ALPHA_DISABLED),
-                    ),
-                text = totalPrice,
-            )
-        }
+      Text(
+          modifier = Modifier.padding(top = MaterialTheme.keylines.baseline),
+          style =
+              MaterialTheme.typography.bodyLarge.copy(
+                  color = priceColor.copy(alpha = TypographyDefaults.ALPHA_DISABLED),
+              ),
+          text = totalPrice,
+      )
     }
+  }
 }

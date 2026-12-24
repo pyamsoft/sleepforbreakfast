@@ -16,7 +16,10 @@
 
 package com.pyamsoft.sleepforbreakfast.main
 
+import androidx.compose.animation.CapturedAnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -47,6 +50,7 @@ import java.time.Clock
 fun MainScreen(
     modifier: Modifier = Modifier,
     clock: Clock,
+    isDarkNavigationIcons: Boolean,
     appName: String,
     state: MainViewState,
     onOpenSettings: () -> Unit,
@@ -56,116 +60,113 @@ fun MainScreen(
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenPage: (MainPage) -> Unit,
 ) {
-    val isSettingsOpen by state.isSettingsOpen.collectAsStateWithLifecycle()
-    val page by state.page.collectAsStateWithLifecycle()
+  val isSettingsOpen by state.isSettingsOpen.collectAsStateWithLifecycle()
+  val page by state.page.collectAsStateWithLifecycle()
 
-    // TODO clean up this shit lol
-    val [currentView, setCurrentPage] = rememberSaveable { mutableStateOf(MainView.LIST) }
-    val allDestinations = remember { MainView.entries }
+  // TODO clean up this shit lol
+  val [currentView, setCurrentPage] = rememberSaveable { mutableStateOf(MainView.LIST) }
+  val allDestinations = remember { MainView.entries }
 
-    val isTransactions = page is MainPage.Transactions
+  val isTransactions = page is MainPage.Transactions
 
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            if (!isTransactions) {
-                MainTopBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    appName = appName,
-                )
-            }
-        },
-        bottomBar = {
-            if (!isTransactions) {
-                MainBottomBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    currentView = currentView,
-                    allDestinations = allDestinations,
-                    onDestinationChanged = { destination ->
-                        setCurrentPage(destination)
-                        when (destination) {
-                            MainView.LIST -> {
-                                onClosePage()
-                            }
-
-                            MainView.CATEGORIES -> {
-                                onOpenPage(MainPage.Category)
-                            }
-
-                            MainView.AUTOMATIC -> {
-                                onOpenPage(MainPage.Automatic)
-                            }
-
-                            MainView.SETTINGS -> {
-                                onOpenSettings()
-                            }
-                        }
-                    },
-                )
-            }
-        },
-    ) { pv ->
-        val layoutDirection = LocalLayoutDirection.current
-        Box(
-            modifier =
-                Modifier.padding(
-                    // Do NOT use bottom padding so that we can "full bleed" into the nav bar
-                    start = remember(
-                        pv,
-                        layoutDirection
-                    ) { pv.calculateStartPadding(layoutDirection) },
-                    end = remember(pv, layoutDirection) { pv.calculateEndPadding(layoutDirection) },
-                    bottom = pv.calculateBottomPadding(),
-                    // TODO once the bars are migrated we move this into the Entry specifics
-                    top = pv.calculateTopPadding(),
-                ),
-            contentAlignment = Alignment.Center,
+  Scaffold(
+      modifier = modifier,
+      bottomBar = {
+        CapturedAnimatedVisibility(
+            visible = !isTransactions,
+            enter = slideInVertically { it },
+            exit = slideOutVertically { it },
         ) {
-            Crossfade(
-                label = "Main",
-                targetState = page,
-            ) { p ->
-                when (p) {
-                    is MainPage.Home -> {
-                        HomeEntry(
-                            modifier = Modifier.fillMaxSize(),
-                            clock = clock,
-                            appName = appName,
-                            onOpenTransactions = onOpenTransactions,
-                            onOpenAllTransactions = onOpenAllTransactions,
-                            onOpenSettings = onOpenSettings,
-                            onOpenPage = onOpenPage,
-                        )
-                    }
+          MainBottomBar(
+              modifier = Modifier.fillMaxWidth(),
+              isDarkNavigationIcons = isDarkNavigationIcons,
+              currentView = currentView,
+              allDestinations = allDestinations,
+              onDestinationChanged = { destination ->
+                setCurrentPage(destination)
+                when (destination) {
+                  MainView.LIST -> {
+                    onClosePage()
+                  }
 
-                    is MainPage.Transactions -> {
-                        TransactionEntry(
-                            modifier = Modifier.fillMaxSize(),
-                            page = p,
-                            onDismiss = onClosePage,
-                        )
-                    }
+                  MainView.CATEGORIES -> {
+                    onOpenPage(MainPage.Category)
+                  }
 
-                    is MainPage.Category -> {
-                        CategoryEntry(
-                            modifier = Modifier.fillMaxSize(),
-                            onDismiss = onClosePage,
-                        )
-                    }
+                  MainView.AUTOMATIC -> {
+                    onOpenPage(MainPage.Automatic)
+                  }
 
-                    is MainPage.Automatic -> {
-                        AutomaticEntry(
-                            modifier = Modifier.fillMaxSize(),
-                            onDismiss = onClosePage,
-                        )
-                    }
+                  MainView.SETTINGS -> {
+                    onOpenSettings()
+                  }
                 }
-            }
+              },
+          )
         }
+      },
+  ) { pv ->
+    val layoutDirection = LocalLayoutDirection.current
+    Box(
+        modifier =
+            Modifier.padding(
+                // Do NOT use bottom padding so that we can "full bleed" into the nav bar
+                start =
+                    remember(
+                        pv,
+                        layoutDirection,
+                    ) {
+                      pv.calculateStartPadding(layoutDirection)
+                    },
+                end = remember(pv, layoutDirection) { pv.calculateEndPadding(layoutDirection) },
+                bottom = pv.calculateBottomPadding(),
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+      Crossfade(
+          label = "Main",
+          targetState = page,
+      ) { p ->
+        when (p) {
+          is MainPage.Home -> {
+            HomeEntry(
+                modifier = Modifier.fillMaxSize(),
+                clock = clock,
+                appName = appName,
+                onOpenTransactions = onOpenTransactions,
+                onOpenAllTransactions = onOpenAllTransactions,
+                onOpenSettings = onOpenSettings,
+                onOpenPage = onOpenPage,
+            )
+          }
+
+          is MainPage.Transactions -> {
+            TransactionEntry(
+                modifier = Modifier.fillMaxSize(),
+                page = p,
+                onDismiss = onClosePage,
+            )
+          }
+
+          is MainPage.Category -> {
+            CategoryEntry(
+                modifier = Modifier.fillMaxSize(),
+                onDismiss = onClosePage,
+            )
+          }
+
+          is MainPage.Automatic -> {
+            AutomaticEntry(
+                modifier = Modifier.fillMaxSize(),
+                onDismiss = onClosePage,
+            )
+          }
+        }
+      }
     }
+  }
 
-
-    if (isSettingsOpen) {
+  if (isSettingsOpen) {
     SettingsDialog(
         modifier = Modifier.fillUpToPortraitSize(),
         onDismiss = onCloseSettings,

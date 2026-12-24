@@ -53,7 +53,7 @@ private fun rememberCategories(
     map: SnapshotStateMap<DbCategory.Id, Set<DbTransaction>>,
     id: DbCategory.Id,
 ): Set<DbTransaction> {
-    return remember(map, id) { map.getOrElse(id) { emptySet() } }
+  return remember(map, id) { map.getOrElse(id) { emptySet() } }
 }
 
 @Composable
@@ -62,7 +62,7 @@ private fun rememberRange(
     map: SnapshotStateMap<HomeViewState.DayRange, Set<DbTransaction>>,
     range: HomeViewState.DayRange,
 ): Set<DbTransaction> {
-    return remember(map, range) { map.getOrElse(range) { emptySet() } }
+  return remember(map, range) { map.getOrElse(range) { emptySet() } }
 }
 
 @Composable
@@ -74,112 +74,107 @@ internal fun HomeCategories(
     onOpenCategory: (DbCategory) -> Unit,
     onOpenBreakdown: (TransactionDateRange) -> Unit,
 ) {
-    val loading by state.loading.collectAsStateWithLifecycle()
-    val categories = state.categories.collectAsStateListWithLifecycle()
-    val transactionsByCategory = state.transactionsByCategory.collectAsStateMapWithLifecycle()
-    val transactionsByRange = state.transactionsByDateRange.collectAsStateMapWithLifecycle()
+  val loading by state.loading.collectAsStateWithLifecycle()
+  val categories = state.categories.collectAsStateListWithLifecycle()
+  val transactionsByCategory = state.transactionsByCategory.collectAsStateMapWithLifecycle()
+  val transactionsByRange = state.transactionsByDateRange.collectAsStateMapWithLifecycle()
 
-    Column(modifier = modifier.padding(MaterialTheme.keylines.content)) {
-        OutlinedButton(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = MaterialTheme.keylines.typography),
-            onClick = onOpenAllTransactions,
-        ) {
-            Text(text = "View All Transactions")
-        }
-
-        Crossfade(
-            modifier = Modifier.fillMaxWidth(),
-            label = "Loading",
-            targetState = loading
-        ) { load
-            ->
-            if (load == LoadingState.DONE) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.keylines.baseline),
-                    ) {
-                        item {
-                            DateBreakdown(
-                                transactions = rememberRange(
-                                    transactionsByRange,
-                                    HomeViewState.DayRange.DAY
-                                ),
-                                clock = clock,
-                                type = DateBreakdownType.DAILY,
-                                onOpen = onOpenBreakdown,
-                            )
-                        }
-
-                        item {
-                            DateBreakdown(
-                                transactions = rememberRange(
-                                    transactionsByRange,
-                                    HomeViewState.DayRange.WEEK
-                                ),
-                                clock = clock,
-                                type = DateBreakdownType.WEEKLY,
-                                onOpen = onOpenBreakdown,
-                            )
-                        }
-
-                        item {
-                            DateBreakdown(
-                                transactions = rememberRange(
-                                    transactionsByRange,
-                                    HomeViewState.DayRange.MONTH
-                                ),
-                                clock = clock,
-                                type = DateBreakdownType.MONTHLY,
-                                onOpen = onOpenBreakdown,
-                            )
-                        }
-                    }
-
-                    LazyRow(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = MaterialTheme.keylines.content),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.keylines.baseline),
-                    ) {
-                        item {
-                            val uncategorizedTransactions =
-                                rememberCategories(transactionsByCategory, DbCategory.Id.EMPTY)
-                            HomeCategory(
-                                category = DbCategory.NONE,
-                                onOpen = onOpenCategory,
-                                transactions = uncategorizedTransactions,
-                            )
-                        }
-
-                        items(
-                            items = categories,
-                            key = { it.id.raw },
-                        ) { category ->
-                            val transactions =
-                                rememberCategories(transactionsByCategory, category.id)
-                            HomeCategory(
-                                category = category,
-                                onOpen = onOpenCategory,
-                                transactions = transactions
-                            )
-                        }
-                    }
-                }
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(MaterialTheme.keylines.content),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator(modifier = Modifier.size(80.dp))
-                }
-            }
-        }
+  Column(modifier = modifier.padding(MaterialTheme.keylines.content)) {
+    OutlinedButton(
+        modifier = Modifier.fillMaxWidth().padding(bottom = MaterialTheme.keylines.typography),
+        onClick = onOpenAllTransactions,
+    ) {
+      Text(text = "View All Transactions")
     }
+
+    Crossfade(
+        modifier = Modifier.fillMaxWidth(),
+        label = "Loading",
+        targetState = loading,
+    ) { load ->
+      if (load == LoadingState.DONE) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+          LazyRow(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(MaterialTheme.keylines.baseline),
+          ) {
+            item {
+              DateBreakdown(
+                  transactions =
+                      rememberRange(
+                          transactionsByRange,
+                          HomeViewState.DayRange.DAY,
+                      ),
+                  clock = clock,
+                  type = DateBreakdownType.DAILY,
+                  onOpen = onOpenBreakdown,
+              )
+            }
+
+            item {
+              DateBreakdown(
+                  transactions =
+                      rememberRange(
+                          transactionsByRange,
+                          HomeViewState.DayRange.WEEK,
+                      ),
+                  clock = clock,
+                  type = DateBreakdownType.WEEKLY,
+                  onOpen = onOpenBreakdown,
+              )
+            }
+
+            item {
+              DateBreakdown(
+                  transactions =
+                      rememberRange(
+                          transactionsByRange,
+                          HomeViewState.DayRange.MONTH,
+                      ),
+                  clock = clock,
+                  type = DateBreakdownType.MONTHLY,
+                  onOpen = onOpenBreakdown,
+              )
+            }
+          }
+
+          LazyRow(
+              modifier = Modifier.fillMaxWidth().padding(top = MaterialTheme.keylines.content),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(MaterialTheme.keylines.baseline),
+          ) {
+            item {
+              val uncategorizedTransactions =
+                  rememberCategories(transactionsByCategory, DbCategory.Id.EMPTY)
+              HomeCategory(
+                  category = DbCategory.NONE,
+                  onOpen = onOpenCategory,
+                  transactions = uncategorizedTransactions,
+              )
+            }
+
+            items(
+                items = categories,
+                key = { it.id.raw },
+            ) { category ->
+              val transactions = rememberCategories(transactionsByCategory, category.id)
+              HomeCategory(
+                  category = category,
+                  onOpen = onOpenCategory,
+                  transactions = transactions,
+              )
+            }
+          }
+        }
+      } else {
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(MaterialTheme.keylines.content),
+            contentAlignment = Alignment.Center,
+        ) {
+          CircularProgressIndicator(modifier = Modifier.size(80.dp))
+        }
+      }
+    }
+  }
 }
