@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 
@@ -38,36 +39,40 @@ fun ScreenTopBar(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
-  Column(
-      modifier = modifier,
-  ) {
-    val contentColor = LocalContentColor.current
+    CompositionLocalProvider(
+        LocalContentColor provides MaterialTheme.colorScheme.onPrimary,
+    ) {
+        Column(
+            modifier = modifier,
+        ) {
+            val contentColor = LocalContentColor.current
 
-    TopAppBar(
-        modifier = Modifier.fillMaxWidth(),
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                actionIconContentColor = contentColor,
-                navigationIconContentColor = contentColor,
-                titleContentColor = contentColor,
-            ),
-        navigationIcon = {
-          if (onDismiss != null) {
-            IconButton(
-                onClick = onDismiss,
-            ) {
-              Icon(
-                  painter = IconPainters.arrowBack(),
-                  contentDescription = "Back",
-              )
-            }
-          }
-        },
-        title = title,
-        actions = actions,
-    )
+            TopAppBar(
+                modifier = Modifier.fillMaxWidth(),
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        actionIconContentColor = contentColor,
+                        navigationIconContentColor = contentColor,
+                        titleContentColor = contentColor,
+                    ),
+                navigationIcon = {
+                    if (onDismiss != null) {
+                        IconButton(
+                            onClick = onDismiss,
+                        ) {
+                            Icon(
+                                painter = IconPainters.arrowBack(),
+                                contentDescription = "Back",
+                            )
+                        }
+                    }
+                },
+                title = title,
+                actions = actions,
+            )
 
-    content()
-  }
+            content()
+        }
+    }
 }

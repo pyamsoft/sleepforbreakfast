@@ -22,11 +22,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,9 +75,6 @@ fun AutomaticScreen(
       onSnackbarAction = onAutomaticRestored,
       onSnackbarDismissed = onAutomaticDeleteFinalized,
       topBar = {
-        CompositionLocalProvider(
-            LocalContentColor provides MaterialTheme.colorScheme.onPrimary,
-        ) {
           ScreenTopBar(
               title = {
                 Text(
@@ -98,7 +93,6 @@ fun AutomaticScreen(
                 onToggle = onSearchToggled,
             )
           }
-        }
       },
   ) { automatic ->
     // TODO

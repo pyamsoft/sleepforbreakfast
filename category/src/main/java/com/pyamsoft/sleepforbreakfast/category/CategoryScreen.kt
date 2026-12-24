@@ -20,11 +20,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -75,9 +73,6 @@ fun CategoryScreen(
       onSnackbarAction = onCategoryRestored,
       onSnackbarDismissed = onCategoryDeleteFinalized,
       topBar = {
-        CompositionLocalProvider(
-            LocalContentColor provides MaterialTheme.colorScheme.onPrimary,
-        ) {
           ScreenTopBar(
               title = {
                 Text(
@@ -96,7 +91,6 @@ fun CategoryScreen(
                 onToggle = onSearchToggled,
             )
           }
-        }
       },
   ) { category ->
     CategoryCard(
