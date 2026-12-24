@@ -19,17 +19,54 @@ package com.pyamsoft.sleepforbreakfast.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
+
+@Composable
+private fun ScreenToolbar(
+    modifier: Modifier = Modifier,
+    title: @Composable () -> Unit,
+    onDismiss: (() -> Unit)?,
+    actions: @Composable RowScope.() -> Unit,
+) {
+  val contentColor = LocalContentColor.current
+  TopAppBar(
+      modifier = modifier,
+      colors =
+          TopAppBarDefaults.topAppBarColors(
+              containerColor = Color.Transparent,
+              actionIconContentColor = contentColor,
+              navigationIconContentColor = contentColor,
+              titleContentColor = contentColor,
+          ),
+      navigationIcon = {
+        if (onDismiss != null) {
+          IconButton(
+              onClick = onDismiss,
+          ) {
+            Icon(
+                painter = IconPainters.arrowBack(),
+                contentDescription = "Back",
+            )
+          }
+        }
+      },
+      title = title,
+      actions = actions,
+  )
+}
 
 @Composable
 fun ScreenTopBar(
@@ -45,32 +82,23 @@ fun ScreenTopBar(
     Column(
         modifier = modifier,
     ) {
-      val contentColor = LocalContentColor.current
-
-      TopAppBar(
-          modifier = Modifier.fillMaxWidth(),
-          colors =
-              TopAppBarDefaults.topAppBarColors(
-                  containerColor = MaterialTheme.colorScheme.primary,
-                  actionIconContentColor = contentColor,
-                  navigationIconContentColor = contentColor,
-                  titleContentColor = contentColor,
+      Surface(
+          modifier = modifier,
+          contentColor = MaterialTheme.colorScheme.onPrimary,
+          color = MaterialTheme.colorScheme.primary,
+          shape =
+              MaterialTheme.shapes.large.copy(
+                  topStart = ZeroCornerSize,
+                  topEnd = ZeroCornerSize,
               ),
-          navigationIcon = {
-            if (onDismiss != null) {
-              IconButton(
-                  onClick = onDismiss,
-              ) {
-                Icon(
-                    painter = IconPainters.arrowBack(),
-                    contentDescription = "Back",
-                )
-              }
-            }
-          },
-          title = title,
-          actions = actions,
-      )
+      ) {
+        ScreenToolbar(
+            modifier = Modifier.statusBarsPadding(),
+            title = title,
+            actions = actions,
+            onDismiss = onDismiss,
+        )
+      }
 
       content()
     }
