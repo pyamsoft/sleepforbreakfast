@@ -38,7 +38,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,9 +70,19 @@ fun <T : Any> BasicListScreen(
 
   val snackbarHostState = remember { SnackbarHostState() }
 
-  val [fabShow, setFabShow] = remember(showActionButton) { mutableStateOf(showActionButton) }
-
   val lazyListState = rememberLazyListState()
+
+  val fabShow by
+      remember(
+          showActionButton,
+          lazyListState,
+      ) {
+        derivedStateOf {
+          val scrollTriggered =
+              !lazyListState.lastScrolledForward || !lazyListState.canScrollBackward
+          showActionButton && scrollTriggered
+        }
+      }
 
   Column(
       modifier = modifier,
@@ -133,12 +144,12 @@ private fun AnimatedFab(
     onClick: () -> Unit,
 ) {
   CapturedAnimatedVisibility(
+      modifier = modifier,
       visible = show,
       enter = scaleIn(),
       exit = scaleOut(),
   ) {
     FloatingActionButton(
-        modifier = modifier,
         containerColor = containerColor,
         contentColor = contentColor,
         onClick = onClick,
