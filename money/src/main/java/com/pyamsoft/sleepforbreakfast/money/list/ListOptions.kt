@@ -17,12 +17,12 @@
 package com.pyamsoft.sleepforbreakfast.money.list
 
 import androidx.compose.animation.CapturedAnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -93,8 +93,8 @@ fun KnobBar(
 ) {
   CapturedAnimatedVisibility(
       visible = isOpen,
-      enter = fadeIn() + slideInHorizontally(),
-      exit = fadeOut() + slideOutHorizontally(),
+      enter = fadeIn() + expandVertically(),
+      exit = fadeOut() + shrinkVertically(),
   ) {
     SwipeAway(
         onSwiped = onToggle,

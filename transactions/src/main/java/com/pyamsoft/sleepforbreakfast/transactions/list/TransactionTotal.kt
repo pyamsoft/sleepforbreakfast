@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +53,7 @@ import com.pyamsoft.sleepforbreakfast.transactions.TransactionViewState
 import com.pyamsoft.sleepforbreakfast.ui.DatePickerDialog
 import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
+import com.pyamsoft.sleepforbreakfast.ui.rememberTopBarShape
 import com.pyamsoft.sleepforbreakfast.ui.text.MoneyOutputTransformation
 import java.time.Clock
 import java.time.LocalDate
@@ -75,6 +75,16 @@ internal fun TransactionTotal(
     onDateRangeToggle: () -> Unit,
     onDateRangeChange: (LocalDate, LocalDate) -> Unit,
 ) {
+  val isSearchOpen by state.isSearchOpen.collectAsStateWithLifecycle()
+  val isDateRangeOpen by state.isDateRangeOpen.collectAsStateWithLifecycle()
+  val isContentOpen =
+      remember(
+          isSearchOpen,
+          isDateRangeOpen,
+      ) {
+        isSearchOpen || isDateRangeOpen
+      }
+
   Column(
       modifier = modifier,
   ) {
@@ -82,11 +92,7 @@ internal fun TransactionTotal(
         modifier =
             Modifier.background(
                 color = LocalCategoryContainerColor.current,
-                shape =
-                    MaterialTheme.shapes.large.copy(
-                        topStart = ZeroCornerSize,
-                        topEnd = ZeroCornerSize,
-                    ),
+                shape = rememberTopBarShape(isContentOpen),
             ),
     ) {
       Spacer(
@@ -226,7 +232,7 @@ private fun Totals(
 }
 
 @Composable
-fun DateRangeBar(
+private fun DateRangeBar(
     modifier: Modifier = Modifier,
     clock: Clock,
     state: TransactionViewState,

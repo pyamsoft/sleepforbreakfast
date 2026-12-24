@@ -60,6 +60,8 @@ fun CategoryScreen(
   val categories = state.items.collectAsStateListWithLifecycle()
   val undoable by state.recentlyDeleted.collectAsStateWithLifecycle()
 
+  val isSearchOpen by state.isSearchOpen.collectAsStateWithLifecycle()
+
   ListScreen(
       modifier = modifier,
       loading = loading,
@@ -85,6 +87,7 @@ fun CategoryScreen(
                   onToggle = onSearchToggled,
               )
             },
+            isContentOpen = isSearchOpen,
         ) {
           SearchBar(
               state = state,

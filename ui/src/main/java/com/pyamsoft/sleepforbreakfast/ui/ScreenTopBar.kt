@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -74,6 +73,7 @@ fun ScreenTopBar(
     title: @Composable () -> Unit,
     onDismiss: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
+    isContentOpen: Boolean = false,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
   CompositionLocalProvider(
@@ -86,11 +86,7 @@ fun ScreenTopBar(
           modifier = modifier,
           contentColor = MaterialTheme.colorScheme.onPrimary,
           color = MaterialTheme.colorScheme.primary,
-          shape =
-              MaterialTheme.shapes.large.copy(
-                  topStart = ZeroCornerSize,
-                  topEnd = ZeroCornerSize,
-              ),
+          shape = rememberTopBarShape(isContentOpen),
       ) {
         ScreenToolbar(
             modifier = Modifier.statusBarsPadding(),
