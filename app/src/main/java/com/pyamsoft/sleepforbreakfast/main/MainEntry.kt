@@ -114,8 +114,13 @@ internal fun ComponentActivity.MainEntry(
           isDarkMode,
       ) {
         val isHome = page is MainPage.Home
-        // Dark on home, "theme color" everywhere else
-        return@remember isHome && !isDarkMode
+
+        // Home screen has "flipped" icons, "theme color" everywhere else
+        if (isHome) {
+          return@remember !isDarkMode
+        } else {
+          return@remember isDarkMode
+        }
       }
 
   SystemBars(
