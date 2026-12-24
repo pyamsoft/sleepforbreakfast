@@ -75,24 +75,24 @@ fun AutomaticScreen(
       onSnackbarAction = onAutomaticRestored,
       onSnackbarDismissed = onAutomaticDeleteFinalized,
       topBar = {
-          ScreenTopBar(
-              title = {
-                Text(
-                    text = "All Automatics",
-                )
-              },
-              actions = {
-                Search(
-                    state = state,
-                    onToggle = onSearchToggled,
-                )
-              },
-          ) {
-            SearchBar(
-                state = state,
-                onToggle = onSearchToggled,
-            )
-          }
+        ScreenTopBar(
+            title = {
+              Text(
+                  text = "All Automatics",
+              )
+            },
+            actions = {
+              Search(
+                  state = state,
+                  onToggle = onSearchToggled,
+              )
+            },
+        ) {
+          SearchBar(
+              state = state,
+              onToggle = onSearchToggled,
+          )
+        }
       },
   ) { automatic ->
     // TODO

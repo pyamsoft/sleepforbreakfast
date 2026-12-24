@@ -104,7 +104,8 @@ internal fun ComponentActivity.MainEntry(
           isDarkMode,
       ) {
         val isTransactions = page is MainPage.Transactions
-        return@remember !isTransactions && isDarkMode
+        // Dark on transactions, "theme color" everywhere else
+        return@remember isTransactions && !isDarkMode
       }
 
   val isDarkStatusIcons =
@@ -113,7 +114,8 @@ internal fun ComponentActivity.MainEntry(
           isDarkMode,
       ) {
         val isHome = page is MainPage.Home
-        return@remember !isHome && isDarkMode
+        // Dark on home, "theme color" everywhere else
+        return@remember isHome && !isDarkMode
       }
 
   SystemBars(

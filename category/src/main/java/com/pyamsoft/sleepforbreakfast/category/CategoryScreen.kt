@@ -73,24 +73,24 @@ fun CategoryScreen(
       onSnackbarAction = onCategoryRestored,
       onSnackbarDismissed = onCategoryDeleteFinalized,
       topBar = {
-          ScreenTopBar(
-              title = {
-                Text(
-                    text = "All Categories",
-                )
-              },
-              actions = {
-                Search(
-                    state = state,
-                    onToggle = onSearchToggled,
-                )
-              },
-          ) {
-            SearchBar(
-                state = state,
-                onToggle = onSearchToggled,
-            )
-          }
+        ScreenTopBar(
+            title = {
+              Text(
+                  text = "All Categories",
+              )
+            },
+            actions = {
+              Search(
+                  state = state,
+                  onToggle = onSearchToggled,
+              )
+            },
+        ) {
+          SearchBar(
+              state = state,
+              onToggle = onSearchToggled,
+          )
+        }
       },
   ) { category ->
     CategoryCard(

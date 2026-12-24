@@ -42,13 +42,13 @@ fun SettingsScreen(
   Column(
       modifier = modifier,
   ) {
-      ScreenTopBar(
-          title = {
-            Text(
-                text = stringResource(R.string.settings),
-            )
-          },
-      )
+    ScreenTopBar(
+        title = {
+          Text(
+              text = stringResource(R.string.settings),
+          )
+        },
+    )
 
     SettingsPage(
         modifier = Modifier.fillMaxSize(),
