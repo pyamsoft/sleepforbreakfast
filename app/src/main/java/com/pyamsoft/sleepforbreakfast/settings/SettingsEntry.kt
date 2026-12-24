@@ -14,29 +14,22 @@
  * limitations under the License.
  */
 
-package com.pyamsoft.sleepforbreakfast.main.settings
+package com.pyamsoft.sleepforbreakfast.settings
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.pyamsoft.pydroid.ui.settings.SettingsPage
-import com.pyamsoft.sleepforbreakfast.ui.CardDialog
+import androidx.compose.ui.unit.Dp
 
 @Composable
-fun SettingsDialog(
+fun SettingsEntry(
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
+    topPadding: Dp,
+    lazyListState: LazyListState,
 ) {
-  CardDialog(
+  SettingsScreen(
       modifier = modifier,
-      onDismiss = onDismiss,
-  ) {
-    SettingsToolbar(
-        modifier = Modifier.fillMaxWidth(),
-        onClose = onDismiss,
-    )
-    SettingsPage(
-        modifier = Modifier.fillMaxWidth().weight(1F),
-    )
-  }
+      topPadding = topPadding,
+      listState = lazyListState,
+  )
 }

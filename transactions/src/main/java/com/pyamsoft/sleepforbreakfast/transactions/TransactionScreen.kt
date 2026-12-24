@@ -97,7 +97,7 @@ fun TransactionScreen(
       onSnackbarDismissed = onTransactionDeleteFinalized,
       onSnackbarAction = onTransactionRestored,
       onActionButtonClicked = onActionButtonClicked,
-  ) { pv ->
+  ) { lazyListState, pv ->
     Column {
       TransactionTotal(
           modifier =
@@ -117,7 +117,9 @@ fun TransactionScreen(
           onDateRangeChange = onDateRangeUpdated,
       )
 
-      LazyColumn {
+      LazyColumn(
+          state = lazyListState,
+      ) {
         renderPYDroidExtras()
 
         for (li in list) {

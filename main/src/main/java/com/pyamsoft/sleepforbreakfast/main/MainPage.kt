@@ -79,4 +79,6 @@ sealed interface MainPage {
   @Stable @Immutable data object Category : MainPage
 
   @Stable @Immutable data object Automatic : MainPage
+
+  @Stable @Immutable data object Settings : MainPage
 }

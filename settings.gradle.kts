@@ -98,6 +98,8 @@ rootProject.name = "SleepForBreakfast"
 
 include(":app")
 
+include(":automatic")
+
 include(":category")
 
 include(":core")
@@ -112,6 +114,8 @@ include(":main")
 
 include(":money")
 
+include(":settings")
+
 include(":spending")
 
 include(":transactions")
@@ -121,5 +125,3 @@ include(":ui")
 include(":worker")
 
 include(":worker-workmanager")
-
-include(":automatic")

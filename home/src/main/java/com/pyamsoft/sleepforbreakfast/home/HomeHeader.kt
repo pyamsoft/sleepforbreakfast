@@ -18,24 +18,17 @@ package com.pyamsoft.sleepforbreakfast.home
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.pyamsoft.pydroid.ui.haptics.LocalHapticManager
-import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 
 @Composable
 fun HomeHeader(
     modifier: Modifier = Modifier,
     appName: String,
-    onOpenSettings: () -> Unit,
 ) {
-  val hapticManager = LocalHapticManager.current
-
   Column(
       modifier = modifier,
   ) {
@@ -47,17 +40,6 @@ fun HomeHeader(
           text = appName,
           style = MaterialTheme.typography.headlineMedium,
       )
-      IconButton(
-          onClick = {
-            hapticManager?.actionButtonPress()
-            onOpenSettings()
-          },
-      ) {
-        Icon(
-            painter = IconPainters.settings(),
-            contentDescription = "Settings",
-        )
-      }
     }
   }
 }

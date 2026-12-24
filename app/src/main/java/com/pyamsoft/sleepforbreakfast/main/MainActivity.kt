@@ -22,6 +22,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -44,6 +45,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+  // Set when the launch intent from Settings forces us to scroll to the settings tab
+  private val settingsLaunchWantsEmit = mutableStateOf(false)
 
   @JvmField @Inject internal var dispatchers: AppDispatchers? = null
   @JvmField @Inject internal var themeViewModel: ThemeViewModeler? = null
@@ -85,7 +89,8 @@ class MainActivity : ComponentActivity() {
 
   private fun handleOpenedWithIntent(intent: Intent) {
     if (intent.action == Intent.ACTION_APPLICATION_PREFERENCES) {
-      mainViewModel.requireNotNull().handleOpenSettings()
+      // Only attempt one launch emit at a time
+      settingsLaunchWantsEmit.value = true
     }
   }
 
@@ -117,6 +122,7 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             appName = appName,
             theme = theme,
+            settingsLaunchWantsEmit = settingsLaunchWantsEmit,
         )
       }
     }
@@ -143,9 +149,14 @@ class MainActivity : ComponentActivity() {
 
   override fun onDestroy() {
     super.onDestroy()
-    themeViewModel = null
-    dispatchers = null
     pydroid = null
+    workerQueue = null
+
+    themeViewModel = null
     mainViewModel = null
+
+    settingsLaunchWantsEmit.value = false
+
+    dispatchers = null
   }
 }

@@ -21,8 +21,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyamsoft.pydroid.arch.SaveStateDisposableEffect
@@ -38,12 +40,42 @@ import com.pyamsoft.sleepforbreakfast.money.observer.CategoryObserver
 import com.pyamsoft.sleepforbreakfast.money.observer.TransactionObserver
 
 @Composable
+private fun ForcedSettingsScrollEvent(
+    settingsLaunchWantsEmit: MutableState<Boolean>,
+    onOpenSettingsPage: () -> Unit,
+) {
+  val forceScrollToSettings = settingsLaunchWantsEmit.value
+  if (forceScrollToSettings) {
+    // Use this so we don't constantly force re-renders in the effect
+    val handleResetSettingsEmit by rememberUpdatedState {
+      settingsLaunchWantsEmit.value = false
+    }
+
+    val handleOpenSettingsPage by rememberUpdatedState(onOpenSettingsPage)
+
+    LaunchedEffect(Unit) {
+      handleOpenSettingsPage()
+
+      // Reset assuming we have scrolled.
+      // No-op if we have not scrolled
+      handleResetSettingsEmit()
+    }
+  }
+}
+
+@Composable
 private fun MountHooks(
     viewModel: MainViewModeler,
+    settingsLaunchWantsEmit: MutableState<Boolean>,
     categoryObserver: CategoryObserver,
     transactionObserver: TransactionObserver,
+    onOpenSettingsPage: () -> Unit,
 ) {
   SaveStateDisposableEffect(viewModel)
+  ForcedSettingsScrollEvent(
+      settingsLaunchWantsEmit = settingsLaunchWantsEmit,
+      onOpenSettingsPage = onOpenSettingsPage,
+  )
 
   LaunchedEffect(categoryObserver) { categoryObserver.bind(scope = this) }
   LaunchedEffect(transactionObserver) { transactionObserver.bind(scope = this) }
@@ -54,6 +86,9 @@ internal fun ComponentActivity.MainEntry(
     modifier: Modifier = Modifier,
     appName: String,
     theme: Theming.Mode,
+
+    // Settings navigation
+    settingsLaunchWantsEmit: MutableState<Boolean>,
 ) {
   val component = rememberComposableInjector { MainInjector() }
   val viewModel = rememberNotNull(component.viewModel)
@@ -91,6 +126,10 @@ internal fun ComponentActivity.MainEntry(
       viewModel = viewModel,
       categoryObserver = categoryObserver,
       transactionObserver = transactionObserver,
+      settingsLaunchWantsEmit = settingsLaunchWantsEmit,
+      onOpenSettingsPage = {
+        viewModel.handleOpenPage(MainPage.Settings)
+      },
   )
 
   CompositionLocalProvider(
@@ -107,8 +146,6 @@ internal fun ComponentActivity.MainEntry(
         isDarkNavigationIcons = isDarkNavigationIcons,
         appName = appName,
         state = viewModel,
-        onOpenSettings = { viewModel.handleOpenSettings() },
-        onCloseSettings = { viewModel.handleCloseSettings() },
         onClosePage = { viewModel.handleClosePage() },
         onOpenTransactions = { category, range ->
           viewModel.handleOpenTransactions(category, range)

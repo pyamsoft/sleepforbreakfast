@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,12 +37,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pyamsoft.pydroid.ui.util.fillUpToPortraitSize
 import com.pyamsoft.sleepforbreakfast.automatic.AutomaticEntry
 import com.pyamsoft.sleepforbreakfast.category.CategoryEntry
 import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
 import com.pyamsoft.sleepforbreakfast.home.HomeEntry
-import com.pyamsoft.sleepforbreakfast.main.settings.SettingsDialog
+import com.pyamsoft.sleepforbreakfast.settings.SettingsEntry
 import com.pyamsoft.sleepforbreakfast.transaction.TransactionEntry
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
 import java.time.Clock
@@ -53,14 +53,11 @@ fun MainScreen(
     isDarkNavigationIcons: Boolean,
     appName: String,
     state: MainViewState,
-    onOpenSettings: () -> Unit,
-    onCloseSettings: () -> Unit,
     onClosePage: () -> Unit,
     onOpenTransactions: (DbCategory, TransactionDateRange?) -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenPage: (MainPage) -> Unit,
 ) {
-  val isSettingsOpen by state.isSettingsOpen.collectAsStateWithLifecycle()
   val page by state.page.collectAsStateWithLifecycle()
 
   // TODO clean up this shit lol
@@ -68,6 +65,8 @@ fun MainScreen(
   val allDestinations = remember { MainView.entries }
 
   val isTransactions = page is MainPage.Transactions
+
+  val settingsLazyListState = rememberLazyListState()
 
   Scaffold(
       modifier = modifier,
@@ -98,7 +97,7 @@ fun MainScreen(
                   }
 
                   MainView.SETTINGS -> {
-                    onOpenSettings()
+                    onOpenPage(MainPage.Settings)
                   }
                 }
               },
@@ -123,6 +122,8 @@ fun MainScreen(
             ),
         contentAlignment = Alignment.Center,
     ) {
+      val topPadding = remember(pv) { pv.calculateTopPadding() }
+
       Crossfade(
           label = "Main",
           targetState = page,
@@ -135,7 +136,6 @@ fun MainScreen(
                 appName = appName,
                 onOpenTransactions = onOpenTransactions,
                 onOpenAllTransactions = onOpenAllTransactions,
-                onOpenSettings = onOpenSettings,
             )
           }
 
@@ -158,15 +158,16 @@ fun MainScreen(
                 modifier = Modifier.fillMaxSize(),
             )
           }
+
+          is MainPage.Settings -> {
+            SettingsEntry(
+                modifier = Modifier.fillMaxSize(),
+                topPadding = topPadding,
+                lazyListState = settingsLazyListState,
+            )
+          }
         }
       }
     }
-  }
-
-  if (isSettingsOpen) {
-    SettingsDialog(
-        modifier = Modifier.fillUpToPortraitSize(),
-        onDismiss = onCloseSettings,
-    )
   }
 }

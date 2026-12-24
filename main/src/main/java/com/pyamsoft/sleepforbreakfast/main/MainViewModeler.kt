@@ -35,8 +35,6 @@ internal constructor(
       mutableListOf<SaveableStateRegistry.Entry>().apply {
         val s = state
 
-        registry.registerProvider(KEY_SETTINGS) { s.isSettingsOpen.value }.also { add(it) }
-
         val page = s.page.value
         registry
             .registerProvider(KEY_PAGE) {
@@ -44,6 +42,7 @@ internal constructor(
                 is MainPage.Home -> page::class.java.name
                 is MainPage.Category -> page::class.java.name
                 is MainPage.Automatic -> page::class.java.name
+                is MainPage.Settings -> page::class.java.name
                 is MainPage.Transactions -> page.toBundleable()
               }
             }
@@ -52,8 +51,6 @@ internal constructor(
 
   override fun consumeRestoredState(registry: SaveableStateRegistry) {
     val s = state
-
-    registry.consumeRestored(KEY_SETTINGS)?.cast<Boolean>()?.also { s.isSettingsOpen.value = it }
 
     registry
         .consumeRestored(KEY_PAGE)
@@ -66,14 +63,6 @@ internal constructor(
           }
         }
         ?.also { s.page.value = it }
-  }
-
-  fun handleOpenSettings() {
-    state.isSettingsOpen.value = true
-  }
-
-  fun handleCloseSettings() {
-    state.isSettingsOpen.value = false
   }
 
   fun handleClosePage() {
@@ -106,7 +95,6 @@ internal constructor(
 
   companion object {
 
-    private const val KEY_SETTINGS = "is_settings_open"
     private const val KEY_PAGE = "main_page"
   }
 }

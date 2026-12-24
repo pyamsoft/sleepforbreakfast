@@ -21,6 +21,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,15 +29,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,43 +63,55 @@ fun <T : Any> BasicListScreen(
     onSnackbarAction: () -> Unit,
     deletedMessage: (T) -> String,
     topBar: @Composable () -> Unit = {},
-    content: @Composable (PaddingValues) -> Unit,
+    content: @Composable (LazyListState, PaddingValues) -> Unit,
 ) {
   val isLoading = remember(loading) { loading !== LoadingState.DONE }
 
   val snackbarHostState = remember { SnackbarHostState() }
 
-  Scaffold(
+  val [fabShow, setFabShow] = remember(showActionButton) { mutableStateOf(showActionButton) }
+
+  val lazyListState = rememberLazyListState()
+
+  Column(
       modifier = modifier,
-      topBar = topBar,
-      floatingActionButtonPosition = FabPosition.End,
-      floatingActionButton = {
-        AnimatedFab(
-            show = showActionButton,
-            containerColor = actionButtonContainerColor,
-            contentColor = actionButtonContentColor,
-            onClick = onActionButtonClicked,
-        )
-      },
-  ) { pv ->
-    Crossfade(
-        label = "List Screen",
-        targetState = isLoading,
-    ) { isLoad ->
-      if (isLoad) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-          Delayed {
-            CircularProgressIndicator(
-                modifier = Modifier.size(80.dp),
-            )
+  ) {
+    topBar()
+
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.BottomEnd,
+    ) {
+      Crossfade(
+          modifier = Modifier.fillMaxSize(),
+          label = "List Screen",
+          targetState = isLoading,
+      ) { isLoad ->
+        if (isLoad) {
+          Box(
+              modifier = Modifier.fillMaxSize(),
+              contentAlignment = Alignment.Center,
+          ) {
+            Delayed {
+              CircularProgressIndicator(
+                  modifier = Modifier.size(80.dp),
+              )
+            }
           }
+        } else {
+          content(lazyListState, PaddingValues.Zero)
         }
-      } else {
-        content(pv)
       }
+
+      AnimatedFab(
+          modifier =
+              Modifier.padding(bottom = MaterialTheme.keylines.content)
+                  .padding(end = MaterialTheme.keylines.content),
+          show = fabShow,
+          containerColor = actionButtonContainerColor,
+          contentColor = actionButtonContentColor,
+          onClick = onActionButtonClicked,
+      )
     }
 
     DeletedSnackbar(
@@ -139,10 +153,7 @@ private fun AnimatedFab(
 
 private enum class ContentTypes {
   TOP_SPACER,
-  BOTTOM_SPACER,
 }
-
-private const val FAB_OFFSET_SPACE_SCALAR = 4
 
 @Composable
 fun <T : Any> ListScreen(
@@ -170,8 +181,10 @@ fun <T : Any> ListScreen(
       onSnackbarDismissed = onSnackbarDismissed,
       onSnackbarAction = onSnackbarAction,
       deletedMessage = deletedMessage,
-  ) { pv ->
-    LazyColumn {
+  ) { lazyListState, pv ->
+    LazyColumn(
+        state = lazyListState,
+    ) {
       renderPYDroidExtras()
 
       item(
@@ -179,7 +192,9 @@ fun <T : Any> ListScreen(
       ) {
         Spacer(
             modifier =
-                Modifier.padding(top = remember(pv) { pv.calculateTopPadding() })
+                Modifier.padding(
+                        top = remember(pv) { pv.calculateTopPadding() },
+                    )
                     .height(MaterialTheme.keylines.content),
         )
       }
@@ -190,17 +205,6 @@ fun <T : Any> ListScreen(
           contentType = itemContentType,
       ) {
         item(it)
-      }
-
-      item(
-          contentType = ContentTypes.BOTTOM_SPACER,
-      ) {
-        Spacer(
-            modifier =
-                Modifier
-                    // Space to offset the FAB
-                    .height(MaterialTheme.keylines.content * FAB_OFFSET_SPACE_SCALAR),
-        )
       }
     }
   }

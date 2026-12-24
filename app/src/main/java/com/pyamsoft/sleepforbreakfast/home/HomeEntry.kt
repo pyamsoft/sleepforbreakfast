@@ -39,7 +39,6 @@ internal fun HomeEntry(
     modifier: Modifier = Modifier,
     clock: Clock,
     appName: String,
-    onOpenSettings: () -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenTransactions: (DbCategory, TransactionDateRange?) -> Unit,
 ) {
@@ -54,7 +53,6 @@ internal fun HomeEntry(
       clock = clock,
       state = viewModel,
       appName = appName,
-      onOpenSettings = onOpenSettings,
       onOpenAllTransactions = onOpenAllTransactions,
       onOpenTransactions = onOpenTransactions,
       onToggleExpanded = { viewModel.handleToggleExplanation() },

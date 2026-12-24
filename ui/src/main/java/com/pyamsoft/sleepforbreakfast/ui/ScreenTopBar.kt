@@ -36,7 +36,7 @@ fun ScreenTopBar(
     title: @Composable () -> Unit,
     onDismiss: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit = {},
 ) {
   Column(
       modifier = modifier,
@@ -53,16 +53,16 @@ fun ScreenTopBar(
                 titleContentColor = contentColor,
             ),
         navigationIcon = {
-            if (onDismiss != null) {
-                IconButton(
-                    onClick = onDismiss,
-                ) {
-                    Icon(
-                        painter = IconPainters.arrowBack(),
-                        contentDescription = "Back",
-                    )
-                }
+          if (onDismiss != null) {
+            IconButton(
+                onClick = onDismiss,
+            ) {
+              Icon(
+                  painter = IconPainters.arrowBack(),
+                  contentDescription = "Back",
+              )
             }
+          }
         },
         title = title,
         actions = actions,

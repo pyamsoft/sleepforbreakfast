@@ -16,7 +16,6 @@
 
 package com.pyamsoft.sleepforbreakfast.automatic
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue

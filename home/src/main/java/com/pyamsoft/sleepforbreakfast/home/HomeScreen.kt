@@ -19,7 +19,6 @@ package com.pyamsoft.sleepforbreakfast.home
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,7 +34,6 @@ import java.time.Clock
 private enum class HomeContentTypes {
   OPTIONS,
   TRANSACTIONS,
-  BOTTOM_SPACER,
 }
 
 @Composable
@@ -44,7 +42,6 @@ fun HomeScreen(
     clock: Clock,
     state: HomeViewState,
     appName: String,
-    onOpenSettings: () -> Unit,
     onToggleExpanded: () -> Unit,
     onOpenNotificationListenerSettings: () -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
@@ -57,7 +54,6 @@ fun HomeScreen(
     HomeHeader(
         modifier = Modifier.fillMaxWidth().padding(horizontal = MaterialTheme.keylines.content),
         appName = appName,
-        onOpenSettings = onOpenSettings,
     )
 
     LazyColumn {
@@ -82,10 +78,6 @@ fun HomeScreen(
             onOpenCategory = { onOpenTransactions(it, null) },
             onOpenBreakdown = onOpenAllTransactions,
         )
-      }
-
-      item(contentType = HomeContentTypes.BOTTOM_SPACER) {
-        Spacer(modifier = Modifier.navigationBarsPadding())
       }
     }
   }

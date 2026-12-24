@@ -201,7 +201,7 @@ private fun Totals(
               color = contentColor,
           ),
       navigationIcon = {
-          IconButton(
+        IconButton(
             modifier = Modifier.padding(end = MaterialTheme.keylines.content),
             onClick = onDismiss,
         ) {
