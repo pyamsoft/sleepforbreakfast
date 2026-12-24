@@ -48,7 +48,6 @@ fun AutomaticScreen(
     state: AutomaticViewState,
 
     // App Bar
-    onBack: () -> Unit,
     onSearchToggled: () -> Unit,
 
     // Fab
@@ -82,7 +81,6 @@ fun AutomaticScreen(
             LocalContentColor provides MaterialTheme.colorScheme.onPrimary,
         ) {
           ScreenTopBar(
-              onDismiss = onBack,
               title = {
                 Text(
                     text = "All Automatics",

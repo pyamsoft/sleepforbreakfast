@@ -136,7 +136,6 @@ fun MainScreen(
                 onOpenTransactions = onOpenTransactions,
                 onOpenAllTransactions = onOpenAllTransactions,
                 onOpenSettings = onOpenSettings,
-                onOpenPage = onOpenPage,
             )
           }
 
@@ -151,14 +150,12 @@ fun MainScreen(
           is MainPage.Category -> {
             CategoryEntry(
                 modifier = Modifier.fillMaxSize(),
-                onDismiss = onClosePage,
             )
           }
 
           is MainPage.Automatic -> {
             AutomaticEntry(
                 modifier = Modifier.fillMaxSize(),
-                onDismiss = onClosePage,
             )
           }
         }

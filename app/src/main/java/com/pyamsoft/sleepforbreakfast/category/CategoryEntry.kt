@@ -16,7 +16,6 @@
 
 package com.pyamsoft.sleepforbreakfast.category
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,7 +41,6 @@ private fun MountHooks(
 @Composable
 internal fun CategoryEntry(
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
 ) {
   val component = rememberComposableInjector { CategoryInjector() }
   val viewModel = rememberNotNull(component.viewModel)
@@ -55,15 +53,10 @@ internal fun CategoryEntry(
       viewModel = viewModel,
   )
 
-  BackHandler(
-      onBack = onDismiss,
-  )
-
   CategoryScreen(
       modifier = modifier,
       showActionButton = true,
       state = viewModel,
-      onBack = onDismiss,
       onSearchToggled = { viewModel.handleToggleSearch() },
       onActionButtonClicked = { viewModel.handleAddNewCategory() },
       onCategoryClicked = { viewModel.handleEditCategory(it) },

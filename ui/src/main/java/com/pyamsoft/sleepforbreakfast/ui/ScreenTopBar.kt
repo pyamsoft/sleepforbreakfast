@@ -33,8 +33,8 @@ import com.pyamsoft.sleepforbreakfast.ui.icons.IconPainters
 @Composable
 fun ScreenTopBar(
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
     title: @Composable () -> Unit,
+    onDismiss: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -53,14 +53,16 @@ fun ScreenTopBar(
                 titleContentColor = contentColor,
             ),
         navigationIcon = {
-          IconButton(
-              onClick = onDismiss,
-          ) {
-            Icon(
-                painter = IconPainters.arrowBack(),
-                contentDescription = "Back",
-            )
-          }
+            if (onDismiss != null) {
+                IconButton(
+                    onClick = onDismiss,
+                ) {
+                    Icon(
+                        painter = IconPainters.arrowBack(),
+                        contentDescription = "Back",
+                    )
+                }
+            }
         },
         title = title,
         actions = actions,

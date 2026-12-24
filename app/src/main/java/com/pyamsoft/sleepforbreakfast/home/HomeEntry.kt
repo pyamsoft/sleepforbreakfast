@@ -24,7 +24,6 @@ import com.pyamsoft.pydroid.arch.SaveStateDisposableEffect
 import com.pyamsoft.pydroid.ui.inject.rememberComposableInjector
 import com.pyamsoft.pydroid.ui.util.rememberNotNull
 import com.pyamsoft.sleepforbreakfast.db.category.DbCategory
-import com.pyamsoft.sleepforbreakfast.main.MainPage
 import com.pyamsoft.sleepforbreakfast.ui.model.TransactionDateRange
 import java.time.Clock
 
@@ -41,7 +40,6 @@ internal fun HomeEntry(
     clock: Clock,
     appName: String,
     onOpenSettings: () -> Unit,
-    onOpenPage: (MainPage) -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenTransactions: (DbCategory, TransactionDateRange?) -> Unit,
 ) {
@@ -59,8 +57,6 @@ internal fun HomeEntry(
       onOpenSettings = onOpenSettings,
       onOpenAllTransactions = onOpenAllTransactions,
       onOpenTransactions = onOpenTransactions,
-      onOpenCategories = { onOpenPage(MainPage.Category) },
-      onOpenAutomatics = { onOpenPage(MainPage.Automatic) },
       onToggleExpanded = { viewModel.handleToggleExplanation() },
       onOpenNotificationListenerSettings = {
         viewModel.handleOpenNotificationSettings(scope = scope)

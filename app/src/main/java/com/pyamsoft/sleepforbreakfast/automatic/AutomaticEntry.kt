@@ -43,7 +43,6 @@ private fun MountHooks(
 @Composable
 internal fun AutomaticEntry(
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
 ) {
   val component = rememberComposableInjector { AutomaticInjector() }
   val viewModel = rememberNotNull(component.viewModel)
@@ -60,15 +59,10 @@ internal fun AutomaticEntry(
       viewModel = viewModel,
   )
 
-  BackHandler(
-      onBack = onDismiss,
-  )
-
   AutomaticScreen(
       modifier = modifier,
       showActionButton = true,
       state = viewModel,
-      onBack = onDismiss,
       onSearchToggled = { viewModel.handleToggleSearch() },
       onActionButtonClicked = { viewModel.handleAddNewAutomatic() },
       onAutomaticClicked = { viewModel.handleEditAutomatic(it) },

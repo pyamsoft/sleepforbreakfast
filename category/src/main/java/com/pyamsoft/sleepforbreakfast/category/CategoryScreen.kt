@@ -46,7 +46,6 @@ fun CategoryScreen(
     state: CategoryViewState,
 
     // App Bar
-    onBack: () -> Unit,
     onSearchToggled: () -> Unit,
 
     // Fab
@@ -80,7 +79,6 @@ fun CategoryScreen(
             LocalContentColor provides MaterialTheme.colorScheme.onPrimary,
         ) {
           ScreenTopBar(
-              onDismiss = onBack,
               title = {
                 Text(
                     text = "All Categories",

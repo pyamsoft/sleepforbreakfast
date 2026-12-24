@@ -35,7 +35,6 @@ import java.time.Clock
 private enum class HomeContentTypes {
   OPTIONS,
   TRANSACTIONS,
-  EXTRAS,
   BOTTOM_SPACER,
 }
 
@@ -50,8 +49,6 @@ fun HomeScreen(
     onOpenNotificationListenerSettings: () -> Unit,
     onOpenAllTransactions: (TransactionDateRange?) -> Unit,
     onOpenTransactions: (DbCategory, TransactionDateRange?) -> Unit,
-    onOpenCategories: () -> Unit,
-    onOpenAutomatics: () -> Unit,
 ) {
   Column(
       modifier = modifier,
@@ -84,14 +81,6 @@ fun HomeScreen(
             onOpenAllTransactions = { onOpenAllTransactions(null) },
             onOpenCategory = { onOpenTransactions(it, null) },
             onOpenBreakdown = onOpenAllTransactions,
-        )
-      }
-
-      item(contentType = HomeContentTypes.EXTRAS) {
-        HomeExtras(
-            modifier = Modifier.fillMaxWidth(),
-            onOpenCategories = onOpenCategories,
-            onOpenAutomatics = onOpenAutomatics,
         )
       }
 
