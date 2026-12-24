@@ -35,7 +35,6 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -116,24 +115,10 @@ private fun MainDestination(
 @Composable
 fun MainBottomBar(
     modifier: Modifier = Modifier,
-    isDarkNavigationIcons: Boolean,
     currentView: MainView,
     allDestinations: List<MainView>,
     onDestinationChanged: (MainView) -> Unit,
 ) {
-  val darkContentColor = MaterialTheme.colorScheme.onPrimary
-  val contentColor =
-      remember(
-          isDarkNavigationIcons,
-          darkContentColor,
-      ) {
-        if (isDarkNavigationIcons) {
-          darkContentColor
-        } else {
-          Color.White
-        }
-      }
-
   Column(
       modifier = modifier,
   ) {
@@ -147,7 +132,6 @@ fun MainBottomBar(
             ),
         horizontalArrangement = Arrangement.SpaceBetween,
         containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = contentColor,
     ) {
       MainNavigationBar(
           currentView = currentView,
@@ -163,7 +147,6 @@ fun MainBottomBar(
 private fun PreviewMainBottomBar() {
   val allDestinations = rememberAllDestinations()
   MainBottomBar(
-      isDarkNavigationIcons = true,
       currentView = MainView.LIST,
       allDestinations = allDestinations,
       onDestinationChanged = {},

@@ -50,7 +50,6 @@ import java.time.Clock
 fun MainScreen(
     modifier: Modifier = Modifier,
     clock: Clock,
-    isDarkNavigationIcons: Boolean,
     appName: String,
     state: MainViewState,
     onClosePage: () -> Unit,
@@ -78,7 +77,6 @@ fun MainScreen(
         ) {
           MainBottomBar(
               modifier = Modifier.fillMaxWidth(),
-              isDarkNavigationIcons = isDarkNavigationIcons,
               currentView = currentView,
               allDestinations = allDestinations,
               onDestinationChanged = { destination ->

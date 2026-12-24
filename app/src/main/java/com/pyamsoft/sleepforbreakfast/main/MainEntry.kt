@@ -150,7 +150,6 @@ internal fun ComponentActivity.MainEntry(
     MainScreen(
         modifier = modifier,
         clock = clock,
-        isDarkNavigationIcons = isDarkNavigationIcons,
         appName = appName,
         state = viewModel,
         onClosePage = { viewModel.handleClosePage() },
